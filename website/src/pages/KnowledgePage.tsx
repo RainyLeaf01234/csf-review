@@ -1,10 +1,17 @@
+import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { TableOfContents, useActiveHeading, useArticleHeadings } from '../components/TableOfContents';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import type { CourseData } from '../data/types';
 
 export function KnowledgePage({ data }: { data: CourseData }) {
   const { id } = useParams();
   const point = data.knowledgePoints.find((item) => item.id === id);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const headings = useArticleHeadings(mainRef, point?.id ?? '');
+  const activeId = useActiveHeading(headings);
+  const showRail = useMediaQuery('(min-width: 1280px)');
 
   if (!point) {
     return <div className="not-found"><p className="eyebrow">未找到内容</p><h1>没有这个知识点</h1><Link to="/map">返回知识地图</Link></div>;
@@ -14,6 +21,9 @@ export function KnowledgePage({ data }: { data: CourseData }) {
   const topic = module?.topics.find((item) => item.id === point.topicId);
   const examples = point.exampleIds.map((exampleId) => data.examples.find((item) => item.id === exampleId)).filter((item) => item !== undefined);
   const related = point.relatedIds.map((relatedId) => data.knowledgePoints.find((item) => item.id === relatedId)).filter((item) => item !== undefined);
+  const index = data.knowledgePoints.findIndex((item) => item.id === point.id);
+  const previous = index > 0 ? data.knowledgePoints[index - 1] : undefined;
+  const next = index >= 0 && index < data.knowledgePoints.length - 1 ? data.knowledgePoints[index + 1] : undefined;
 
   return (
     <article className="knowledge-page">
@@ -27,7 +37,15 @@ export function KnowledgePage({ data }: { data: CourseData }) {
       </header>
 
       <div className="knowledge-layout">
-        <div className="knowledge-main">
+        {showRail && (
+          <div className="knowledge-toc">
+            <TableOfContents items={headings} activeId={activeId} variant="rail" />
+          </div>
+        )}
+
+        <div className="knowledge-main" ref={mainRef}>
+          {!showRail && <TableOfContents items={headings} activeId={activeId} variant="disclosure" />}
+
           <MarkdownRenderer content={point.body} knowledgeId={point.id} />
 
           {examples.length > 0 && (
@@ -36,12 +54,29 @@ export function KnowledgePage({ data }: { data: CourseData }) {
               {examples.map((example) => (
                 <section className="example" id={example.id} key={example.id} aria-labelledby={`${example.id}-title`}>
                   <h3 id={`${example.id}-title`}>{example.id} {example.title}</h3>
-                  <MarkdownRenderer content={example.body} />
+                  <MarkdownRenderer content={example.body} headingIdPrefix={`${example.id}-`} />
                   {example.sources.map((source) => <p className="example-source" key={`${source.file}-${source.location}`}>来源：{source.file} · {source.location}</p>)}
                   {example.answerProvenance && <p className="example-source">答案来源：{example.answerProvenance}</p>}
                 </section>
               ))}
             </section>
+          )}
+
+          {(previous || next) && (
+            <nav className="pager" aria-label="顺序复习">
+              {previous && (
+                <Link className="pager-link pager-prev" to={`/knowledge/${previous.id}`}>
+                  <span className="pager-label">上一节</span>
+                  <span className="pager-title">{previous.title}</span>
+                </Link>
+              )}
+              {next && (
+                <Link className="pager-link pager-next" to={`/knowledge/${next.id}`}>
+                  <span className="pager-label">下一节</span>
+                  <span className="pager-title">{next.title}</span>
+                </Link>
+              )}
+            </nav>
           )}
         </div>
 

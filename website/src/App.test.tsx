@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { resolve } from 'node:path';
 import { MemoryRouter } from 'react-router-dom';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { buildCourseData } from '../scripts/build-data';
 import type { CourseData } from './data/types';
@@ -16,6 +16,29 @@ function renderAt(path: string) {
       <App data={course} />
     </MemoryRouter>,
   );
+}
+
+function withMediaQuery(matches: boolean, run: () => void) {
+  const original = window.matchMedia;
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: (query: string) => ({
+      matches,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }),
+  });
+  try {
+    run();
+  } finally {
+    Object.defineProperty(window, 'matchMedia', { configurable: true, writable: true, value: original });
+  }
 }
 
 describe('复习网站核心链路', () => {
@@ -120,7 +143,7 @@ describe('复习网站核心链路', () => {
   it('M2详情显示公式、表格、例题代码、关联和习题', () => {
     const { container, unmount } = renderAt('/knowledge/M2-04');
     expect(container.querySelector('.katex')).toBeInTheDocument();
-    expect(screen.getByText('M2-E01 4位补码表示-6')).toBeInTheDocument();
+    expect(container.querySelector('#M2-E01-title')).toHaveTextContent('M2-E01 4位补码表示-6');
     expect(screen.getByText('答案来源：原页答案')).toBeInTheDocument();
     expect(container.querySelector('.example pre code.language-text')).toHaveTextContent('1010');
     expect(screen.getByRole('link', { name: '补码运算与溢出' })).toBeInTheDocument();
@@ -198,6 +221,51 @@ describe('复习网站核心链路', () => {
       expect(within(figures[0] as HTMLElement).getByRole('img')).toHaveAttribute('src', `/diagrams/${id}.svg`);
       page.unmount();
     }
+  });
+
+  it('知识点详情提供本页目录、顺序复习分页与阅读进度', () => {
+    withMediaQuery(true, () => {
+      const { container } = renderAt('/knowledge/M2-04');
+
+      const toc = screen.getByRole('navigation', { name: '本页目录' });
+      const tocLinks = within(toc).getAllByRole('link');
+      expect(tocLinks.length).toBeGreaterThan(3);
+      expect(tocLinks[0].getAttribute('href')?.startsWith('#')).toBe(true);
+      expect(tocLinks.every((link) => !(link.textContent ?? '').includes('$'))).toBe(true);
+
+      const pager = screen.getByRole('navigation', { name: '顺序复习' });
+      expect(within(pager).getByRole('link', { name: /上一节/ })).toBeInTheDocument();
+      expect(within(pager).getByRole('link', { name: /下一节/ })).toBeInTheDocument();
+      expect(container.querySelector('.reading-progress')).toBeInTheDocument();
+    });
+  });
+
+  it('窄屏把本页目录折叠为可展开面板', () => {
+    withMediaQuery(false, () => {
+      const { container } = renderAt('/knowledge/M2-04');
+
+      const disclosure = container.querySelector('details.toc-disclosure');
+      expect(disclosure).toBeInTheDocument();
+      expect(disclosure?.querySelector('summary')?.textContent).toBe('本页目录');
+      expect(container.querySelector('.toc-title')).toBeNull();
+    });
+  });
+
+  it('深链接到百分号编码的中文标题锚点时仍能定位', () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView');
+    renderAt('/knowledge/M2-04#%E6%98%93%E9%94%99%E7%82%B9');
+
+    expect(scroll.mock.instances[0]).toHaveAttribute('id', '易错点');
+    scroll.mockRestore();
+  });
+
+  it('习题页同样提供本页目录', () => {
+    withMediaQuery(true, () => {
+      renderAt('/exercise/EX-11-01');
+
+      const toc = screen.getByRole('navigation', { name: '本页目录' });
+      expect(within(toc).getByRole('link', { name: '课本原题' })).toBeInTheDocument();
+    });
   });
 
   it('习题页渲染教材原图、表格与公式，并处理不存在的题号', () => {

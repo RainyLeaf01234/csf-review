@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Link, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { ReadingProgress } from './components/ReadingProgress';
 import type { CourseData } from './data/types';
 import { HomePage } from './pages/HomePage';
 import { ExercisePage } from './pages/ExercisePage';
@@ -7,16 +8,27 @@ import { KnowledgePage } from './pages/KnowledgePage';
 import { MapPage } from './pages/MapPage';
 import { ModulePage } from './pages/ModulePage';
 
+function decodeHash(hash: string): string {
+  try {
+    return decodeURIComponent(hash);
+  } catch {
+    return hash;
+  }
+}
+
 function NavigationEffects() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
-    else window.scrollTo({ top: 0, left: 0 });
+    const target = hash ? decodeHash(hash.slice(1)) : '';
+    if (target) document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;
 }
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) => (isActive ? 'nav-link is-active' : 'nav-link');
 
 export function App({ data }: { data: CourseData }) {
   return (
@@ -29,8 +41,14 @@ export function App({ data }: { data: CourseData }) {
         main?.scrollIntoView();
       }}>跳到正文</a>
       <header className="site-header">
-        <Link className="site-brand" to="/" aria-label="计算系统基础首页"><span>CSF</span><strong>计算系统基础</strong></Link>
-        <nav aria-label="主导航"><Link to="/">首页</Link><Link to="/map">知识地图</Link></nav>
+        <div className="site-header-inner">
+          <Link className="site-brand" to="/" aria-label="计算系统基础首页"><span className="brand-mark">CSF</span><strong>计算系统基础</strong></Link>
+          <nav aria-label="主导航">
+            <NavLink to="/" end className={navLinkClass}>首页</NavLink>
+            <NavLink to="/map" className={navLinkClass}>知识地图</NavLink>
+          </nav>
+        </div>
+        <ReadingProgress />
       </header>
       <main id="main-content" className="site-main" tabIndex={-1}>
         <Routes>

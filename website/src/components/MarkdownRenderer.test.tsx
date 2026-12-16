@@ -16,6 +16,26 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('pre code.language-text')).toHaveTextContent('1010');
   });
 
+  it('为二、三级标题生成唯一锚点，并标注代码块语言、包裹表格', () => {
+    const { container } = render(
+      <MarkdownRenderer
+        content={'## 补码表示\n\n### 溢出判断\n\n## 补码表示\n\n```text\n1010\n```\n\n| 字段 | 值 |\n|---|---|\n| 位宽 | 4 |'}
+      />,
+    );
+
+    expect(container.querySelector('h2')?.id).toBe('补码表示');
+    expect(container.querySelector('h3')?.id).toBe('溢出判断');
+    expect(container.querySelectorAll('h2')[1].id).toBe('补码表示-2');
+    expect(container.querySelector('pre')).toHaveAttribute('data-language', 'text');
+    expect(container.querySelector('.table-frame table')).toBeInTheDocument();
+  });
+
+  it('标题锚点支持前缀，避免同页例题与正文标题重复', () => {
+    const { container } = render(<MarkdownRenderer content="## 易错点" headingIdPrefix="M2-E01-" />);
+
+    expect(container.querySelector('h2')?.id).toBe('M2-E01-易错点');
+  });
+
   it('保留图片地址与替代文本', () => {
     render(<MarkdownRenderer content="![字段结构](/images/float.png)" />);
 

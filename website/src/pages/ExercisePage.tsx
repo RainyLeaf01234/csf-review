@@ -1,10 +1,17 @@
+import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { TableOfContents, useActiveHeading, useArticleHeadings } from '../components/TableOfContents';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import type { CourseData } from '../data/types';
 
 export function ExercisePage({ data }: { data: CourseData }) {
   const { exerciseId } = useParams();
   const exercise = data.exercises.find((item) => item.id === exerciseId);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const headings = useArticleHeadings(mainRef, exercise?.id ?? '');
+  const activeId = useActiveHeading(headings);
+  const showRail = useMediaQuery('(min-width: 1280px)');
 
   if (!exercise) {
     return <div className="not-found"><p className="eyebrow">未找到内容</p><h1>没有这道习题</h1><Link to="/map">返回知识地图</Link></div>;
@@ -26,7 +33,14 @@ export function ExercisePage({ data }: { data: CourseData }) {
       </header>
 
       <div className="knowledge-layout">
-        <div className="knowledge-main">
+        {showRail && (
+          <div className="knowledge-toc">
+            <TableOfContents items={headings} activeId={activeId} variant="rail" />
+          </div>
+        )}
+
+        <div className="knowledge-main" ref={mainRef}>
+          {!showRail && <TableOfContents items={headings} activeId={activeId} variant="disclosure" />}
           <MarkdownRenderer content={exercise.body} />
         </div>
 

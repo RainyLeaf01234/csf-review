@@ -1,11 +1,38 @@
 import { Link } from 'react-router-dom';
 import type { CourseData } from '../data/types';
 
+function HeroMotif() {
+  return (
+    <svg className="hero-motif" viewBox="0 0 360 220" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="currentColor" strokeWidth="1">
+        <path d="M24 46 H336" />
+        <path d="M24 110 H336" />
+        <path d="M24 174 H336" />
+        <path d="M72 46 V174" />
+        <path d="M180 46 V174" />
+        <path d="M288 46 V174" />
+        <path d="M72 46 L180 110 L288 46" />
+        <path d="M72 174 L180 110 L288 174" />
+      </g>
+      <g fill="currentColor">
+        <circle cx="72" cy="46" r="4" />
+        <circle cx="180" cy="46" r="4" />
+        <circle cx="288" cy="46" r="4" />
+        <circle cx="180" cy="110" r="6" />
+        <circle cx="72" cy="174" r="4" />
+        <circle cx="180" cy="174" r="4" />
+        <circle cx="288" cy="174" r="4" />
+      </g>
+    </svg>
+  );
+}
+
 export function HomePage({ data }: { data: CourseData }) {
   return (
     <>
       <section className="home-hero">
-        <div>
+        <HeroMotif />
+        <div className="hero-copy">
           <p className="eyebrow">期末复习 · 课程知识库</p>
           <h1>把零散知识，重新连成系统。</h1>
           <p className="hero-intro">按 PPT 授课顺序复习概念、机制与方法；每个知识点都保留教材、课件定位和关联例题。</p>
