@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 322" width="720" height="322" role="img" aria-labelledby="title desc">
+  <title id="title">4 位串行进位（行波进位）加法器结构</title>
+  <desc id="desc">四个全加器 FA3、FA2、FA1、FA0 从左到右排列，右侧最低位接收初始进位 C0，每一位的进位输出向左送给高一位，进位逐级传递；最左侧输出最终进位 C4。</desc>
+  <rect width="720" height="322" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .blk{font-family:Georgia,"Times New Roman",serif;font-size:17px;fill:#26231f}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <!-- Carry direction arrow -->
+  <path class="w-thin" d="M620 42 H150"/>
+  <path class="w-thin" d="M158 35 L146 42 L158 49"/>
+  <text x="385" y="30" text-anchor="middle" class="note">进位由低位（右侧）向高位（左侧）逐级传递</text>
+
+  <!-- FA3 -->
+  <rect x="80" y="100" width="120" height="88" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="140" y="138" text-anchor="middle" class="blk">FA3</text>
+  <text x="140" y="160" text-anchor="middle" class="tiny">全加器（第 3 位）</text>
+  <path class="w" d="M110 84 V100"/>
+  <path class="w" d="M170 84 V100"/>
+  <path class="w" d="M140 188 V222"/>
+  <text x="110" y="76" text-anchor="middle" class="sym">A3</text>
+  <text x="170" y="76" text-anchor="middle" class="sym">B3</text>
+  <text x="140" y="244" text-anchor="middle" class="sym">S3</text>
+
+  <!-- FA2 -->
+  <rect x="230" y="100" width="120" height="88" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="290" y="138" text-anchor="middle" class="blk">FA2</text>
+  <text x="290" y="160" text-anchor="middle" class="tiny">全加器（第 2 位）</text>
+  <path class="w" d="M260 84 V100"/>
+  <path class="w" d="M320 84 V100"/>
+  <path class="w" d="M290 188 V222"/>
+  <text x="260" y="76" text-anchor="middle" class="sym">A2</text>
+  <text x="320" y="76" text-anchor="middle" class="sym">B2</text>
+  <text x="290" y="244" text-anchor="middle" class="sym">S2</text>
+
+  <!-- FA1 -->
+  <rect x="380" y="100" width="120" height="88" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="440" y="138" text-anchor="middle" class="blk">FA1</text>
+  <text x="440" y="160" text-anchor="middle" class="tiny">全加器（第 1 位）</text>
+  <path class="w" d="M410 84 V100"/>
+  <path class="w" d="M470 84 V100"/>
+  <path class="w" d="M440 188 V222"/>
+  <text x="410" y="76" text-anchor="middle" class="sym">A1</text>
+  <text x="470" y="76" text-anchor="middle" class="sym">B1</text>
+  <text x="440" y="244" text-anchor="middle" class="sym">S1</text>
+
+  <!-- FA0 -->
+  <rect x="530" y="100" width="120" height="88" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="590" y="138" text-anchor="middle" class="blk">FA0</text>
+  <text x="590" y="160" text-anchor="middle" class="tiny">全加器（第 0 位）</text>
+  <path class="w" d="M560 84 V100"/>
+  <path class="w" d="M620 84 V100"/>
+  <path class="w" d="M590 188 V222"/>
+  <text x="560" y="76" text-anchor="middle" class="sym">A0</text>
+  <text x="620" y="76" text-anchor="middle" class="sym">B0</text>
+  <text x="590" y="244" text-anchor="middle" class="sym">S0</text>
+
+  <!-- Carry wires between stages -->
+  <path class="w" d="M200 144 H230"/>
+  <text x="215" y="137" text-anchor="middle" class="note">C3</text>
+  <path class="w" d="M350 144 H380"/>
+  <text x="365" y="137" text-anchor="middle" class="note">C2</text>
+  <path class="w" d="M500 144 H530"/>
+  <text x="515" y="137" text-anchor="middle" class="note">C1</text>
+  <path class="w" d="M40 144 H80"/>
+  <text x="60" y="137" text-anchor="middle" class="note">C4</text>
+  <path class="w" d="M650 144 H706"/>
+  <text x="678" y="137" text-anchor="middle" class="note">C0</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 266 H688"/>
+  <text x="32" y="286" class="note">每一位把 Ai、Bi 和低位送来的进位 Ci 相加，产生本位和 Si 与向高位的进位 Ci+1。</text>
+  <text x="32" y="306" class="note">最右端 C0 是初始进位（纯加法时为 0）；最左端 C4 是最高位进位。进位必须逐级“等”过去，所以这条链最长。</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 424" width="860" height="424" role="img" aria-labelledby="title desc">
+  <title id="title">图 7.31 四位加法器与多路选择器电路（重绘示意）</title>
+  <desc id="desc">4 位行波进位加法器：第 3 位到第 0 位从左到右排列，每位全加器上输入为 A_i，下输入来自 2 选 1 多路选择器（0 端接 B_i，1 端接 C_i）；4 个多路选择器共用选择线 X；进位从最右位向最左位传递，最右端为初始进位；输出为 S3、S2、S1、S0。X=0 时算 A+B，X=1 时算 A+C。</desc>
+  <rect width="860" height="424" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- X select bus -->
+  <path class="w" d="M235 30 H782"/>
+  <circle cx="415" cy="30" r="3.5" class="dot"/>
+  <circle cx="595" cy="30" r="3.5" class="dot"/>
+  <circle cx="775" cy="30" r="3.5" class="dot"/>
+  <text x="794" y="37" class="sym">X</text>
+
+  <!-- ===== Bit 3 (cx = 140) ===== -->
+  <text x="116" y="54" text-anchor="middle" class="sym">A3</text>
+  <text x="168" y="54" text-anchor="middle" class="sym">B3</text>
+  <text x="200" y="54" text-anchor="middle" class="sym">C3</text>
+  <path class="w" d="M116 62 V170"/>
+  <path class="w" d="M168 62 V96"/>
+  <path class="w" d="M200 62 V96"/>
+  <path class="w" d="M150 96 H218 L206 126 H162 Z"/>
+  <path class="w" d="M184 126 V146 H154 V170"/>
+  <path class="w" d="M235 30 V111 H153"/>
+  <path class="w" d="M161 105 L153 111 L161 117"/>
+  <rect x="98" y="170" width="84" height="84" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="140" y="222" text-anchor="middle" class="gate">+</text>
+  <path class="w" d="M140 254 V284"/>
+  <text x="140" y="302" text-anchor="middle" class="sym">S3</text>
+
+  <!-- ===== Bit 2 (cx = 320) ===== -->
+  <text x="296" y="54" text-anchor="middle" class="sym">A2</text>
+  <text x="348" y="54" text-anchor="middle" class="sym">B2</text>
+  <text x="380" y="54" text-anchor="middle" class="sym">C2</text>
+  <path class="w" d="M296 62 V170"/>
+  <path class="w" d="M348 62 V96"/>
+  <path class="w" d="M380 62 V96"/>
+  <path class="w" d="M330 96 H398 L386 126 H342 Z"/>
+  <path class="w" d="M364 126 V146 H334 V170"/>
+  <path class="w" d="M415 30 V111 H333"/>
+  <path class="w" d="M341 105 L333 111 L341 117"/>
+  <rect x="278" y="170" width="84" height="84" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="320" y="222" text-anchor="middle" class="gate">+</text>
+  <path class="w" d="M320 254 V284"/>
+  <text x="320" y="302" text-anchor="middle" class="sym">S2</text>
+
+  <!-- ===== Bit 1 (cx = 500) ===== -->
+  <text x="476" y="54" text-anchor="middle" class="sym">A1</text>
+  <text x="528" y="54" text-anchor="middle" class="sym">B1</text>
+  <text x="560" y="54" text-anchor="middle" class="sym">C1</text>
+  <path class="w" d="M476 62 V170"/>
+  <path class="w" d="M528 62 V96"/>
+  <path class="w" d="M560 62 V96"/>
+  <path class="w" d="M510 96 H578 L566 126 H522 Z"/>
+  <path class="w" d="M544 126 V146 H514 V170"/>
+  <path class="w" d="M595 30 V111 H513"/>
+  <path class="w" d="M521 105 L513 111 L521 117"/>
+  <rect x="458" y="170" width="84" height="84" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="500" y="222" text-anchor="middle" class="gate">+</text>
+  <path class="w" d="M500 254 V284"/>
+  <text x="500" y="302" text-anchor="middle" class="sym">S1</text>
+
+  <!-- ===== Bit 0 (cx = 680) ===== -->
+  <text x="656" y="54" text-anchor="middle" class="sym">A0</text>
+  <text x="708" y="54" text-anchor="middle" class="sym">B0</text>
+  <text x="740" y="54" text-anchor="middle" class="sym">C0</text>
+  <path class="w" d="M656 62 V170"/>
+  <path class="w" d="M708 62 V96"/>
+  <path class="w" d="M740 62 V96"/>
+  <path class="w" d="M690 96 H758 L746 126 H702 Z"/>
+  <path class="w" d="M724 126 V146 H694 V170"/>
+  <path class="w" d="M775 30 V111 H693"/>
+  <path class="w" d="M701 105 L693 111 L701 117"/>
+  <rect x="638" y="170" width="84" height="84" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="680" y="222" text-anchor="middle" class="gate">+</text>
+  <path class="w" d="M680 254 V284"/>
+  <text x="680" y="302" text-anchor="middle" class="sym">S0</text>
+
+  <!-- Carry chain (right to left) -->
+  <path class="w" d="M638 212 H546"/>
+  <path class="w" d="M551 206 L543 212 L551 218"/>
+  <text x="590" y="238" text-anchor="middle" class="note">进位</text>
+  <path class="w" d="M458 212 H366"/>
+  <path class="w" d="M371 206 L363 212 L371 218"/>
+  <text x="410" y="238" text-anchor="middle" class="note">进位</text>
+  <path class="w" d="M278 212 H186"/>
+  <path class="w" d="M191 206 L183 212 L191 218"/>
+  <text x="230" y="238" text-anchor="middle" class="note">进位</text>
+
+  <!-- Initial carry -->
+  <path class="w" d="M790 212 H727"/>
+  <path class="w" d="M735 206 L727 212 L735 218"/>
+  <text x="760" y="238" text-anchor="middle" class="note">初始进位</text>
+  <text x="760" y="256" text-anchor="middle" class="tiny">（原图默认接 0）</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 326 H828"/>
+  <text x="32" y="346" class="note">● = 连接点；交叉无 ● 不相连。每位（i = 0..3）的 2 选 1 多路选择器由同一根 X 选择：0 端接 B_i，1 端接 C_i。</text>
+  <text x="32" y="366" class="note">X = 0：4 个多路选择器都选 B_i，全加器算 A + B；X = 1：都选 C_i，算 A + C（初始进位为 0）。</text>
+  <text x="32" y="386" class="note">进位从最右位逐位传到最左位，是 4 位行波进位加法器，和为 S3S2S1S0。</text>
+  <text x="32" y="406" class="note">改为加减法：每位 MUX 的 1 端改接 B_i'（B_i 经非门），最右端初始进位接 X —— X = 0 算 A + B，X = 1 算 A + B' + 1 = A − B。</text>
+</svg>

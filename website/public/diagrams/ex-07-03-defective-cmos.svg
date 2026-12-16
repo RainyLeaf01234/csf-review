@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">图 7.29 有缺陷的晶体管级电路（重绘示意）</title>
+  <desc id="desc">上拉网络：PMOS A 与 PMOS B 并联；下拉网络：NMOS A 与 NMOS B 也并联，两者不互补。A=0、B=1 时 PMOS A 与 NMOS B 同时导通；A=1、B=0 时 PMOS B 与 NMOS A 同时导通；这两种输入下电源经输出直通地，输出电平不确定并产生短路电流。</desc>
+  <rect width="700" height="500" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .crit-n{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#b4462a}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- VDD rail -->
+  <text x="320" y="44" text-anchor="middle" class="lbl">VDD</text>
+  <path class="w" d="M210 56 H430"/>
+  <circle cx="292" cy="56" r="3.5" class="dot"/>
+  <circle cx="362" cy="56" r="3.5" class="dot"/>
+  <path class="w" d="M292 56 V96"/>
+  <path class="w" d="M362 56 V136"/>
+
+  <!-- PMOS A -->
+  <path class="w" d="M254 96 V124"/>
+  <path class="w" d="M260 90 V130"/>
+  <path class="w" d="M260 96 H292"/>
+  <path class="w" d="M260 124 H292"/>
+  <circle cx="247.5" cy="110" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="50" y="116" class="sym">A</text>
+  <path class="w" d="M70 110 H243"/>
+
+  <!-- PMOS B -->
+  <path class="w" d="M324 136 V164"/>
+  <path class="w" d="M330 130 V170"/>
+  <path class="w" d="M330 136 H362"/>
+  <path class="w" d="M330 164 H362"/>
+  <circle cx="317.5" cy="150" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="50" y="156" class="sym">B</text>
+  <path class="w" d="M70 150 H313"/>
+
+  <!-- Pull-up drains to output node -->
+  <path class="w" d="M292 124 V210"/>
+  <path class="w" d="M362 164 V210"/>
+
+  <!-- Output line -->
+  <path class="w" d="M292 210 H500"/>
+  <circle cx="362" cy="210" r="3.5" class="dot"/>
+  <text x="510" y="217" class="lbl">输出</text>
+
+  <!-- NMOS A (parallel) -->
+  <path class="w" d="M292 210 V260"/>
+  <path class="w" d="M254 260 V288"/>
+  <path class="w" d="M260 254 V294"/>
+  <path class="w" d="M260 260 H292"/>
+  <path class="w" d="M260 288 H292"/>
+  <text x="50" y="280" class="sym">A</text>
+  <path class="w" d="M70 274 H254"/>
+
+  <!-- NMOS B (parallel, gate to the right) -->
+  <path class="w" d="M362 210 V260"/>
+  <path class="w" d="M362 260 H394"/>
+  <path class="w" d="M362 288 H394"/>
+  <path class="w" d="M400 260 V288"/>
+  <path class="w" d="M394 254 V294"/>
+  <text x="456" y="280" class="sym">B</text>
+  <path class="w" d="M400 274 H444"/>
+
+  <!-- Sources merge to GND -->
+  <path class="w" d="M292 288 V330 H362 V288"/>
+  <circle cx="327" cy="330" r="3.5" class="dot"/>
+  <path class="w" d="M327 330 V366"/>
+  <path class="w" d="M311 366 H343"/>
+  <path class="w" d="M317 373 H337"/>
+  <path class="w" d="M322 380 H332"/>
+  <text x="355" y="372" class="lbl">GND</text>
+
+  <!-- Network labels -->
+  <text x="450" y="84" class="lbl">PMOS 并联（上拉）</text>
+  <text x="450" y="106" class="note">A = 0 或 B = 0 时导通</text>
+  <text x="440" y="340" class="lbl">NMOS 并联（下拉）</text>
+  <text x="440" y="362" class="note">A = 1 或 B = 1 时导通</text>
+
+  <!-- Defect callout -->
+  <text x="514" y="246" class="crit-n">缺陷：上下网络不互补</text>
+  <text x="514" y="266" class="crit-n">01／10 时上下同时导通</text>
+  <text x="514" y="286" class="crit-n">→ 短路电流 + 输出不定</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 402 H668"/>
+  <text x="32" y="422" class="note">● = 连接点；交叉无 ● 不相连。按教材图 7.29 重绘：上拉 PMOS 并联、下拉 NMOS 也并联，不是互补对偶网络。</text>
+  <text x="32" y="442" class="note">00：两 PMOS 通、两 NMOS 断 → 输出 1；11：两 PMOS 断、两 NMOS 通 → 输出 0，这两行正常。</text>
+  <text x="32" y="462" class="note">01：A 的 PMOS 与 B 的 NMOS 同时导通；10：B 的 PMOS 与 A 的 NMOS 同时导通 → VDD 经输出直通 GND。</text>
+  <text x="32" y="482" class="note">修改：下拉 NMOS 改串联 → 与非门；或上拉 PMOS 改串联 → 或非门，让上下网络互补。</text>
+</svg>

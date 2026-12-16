@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 462" width="700" height="462" role="img" aria-labelledby="title desc">
+  <title id="title">2输入 CMOS 与非门晶体管级电路</title>
+  <desc id="desc">上方两个 PMOS 并联在 VDD 与输出之间，下方两个 NMOS 串联在输出与地之间；输入 A 接左侧 PMOS 与下方 NMOS 的栅极，输入 B 接右侧 PMOS 与上方 NMOS 的栅极，输出 C = (A·B)'。</desc>
+  <rect width="700" height="462" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- VDD rail -->
+  <text x="315" y="42" text-anchor="middle" class="lbl">VDD（电源正极，3.3 V）</text>
+  <path class="w" d="M200 56 H430"/>
+  <circle cx="292" cy="56" r="3.5" class="dot"/>
+  <circle cx="382" cy="56" r="3.5" class="dot"/>
+  <path class="w" d="M292 56 V96"/>
+  <path class="w" d="M382 56 V136"/>
+
+  <!-- PMOS A (left, parallel branch) -->
+  <path class="w" d="M254 96 V124"/>
+  <path class="w" d="M260 90 V130"/>
+  <path class="w" d="M260 96 H292"/>
+  <path class="w" d="M260 124 H292"/>
+  <circle cx="247.5" cy="110" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+
+  <!-- PMOS B (right, parallel branch) -->
+  <path class="w" d="M344 136 V164"/>
+  <path class="w" d="M350 130 V170"/>
+  <path class="w" d="M350 136 H382"/>
+  <path class="w" d="M350 164 H382"/>
+  <circle cx="337.5" cy="150" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+
+  <!-- PMOS drains to output node -->
+  <path class="w" d="M292 124 V196"/>
+  <path class="w" d="M382 164 V196"/>
+
+  <!-- Output line C -->
+  <path class="w" d="M292 196 H470"/>
+  <circle cx="332" cy="196" r="3.5" class="dot"/>
+  <circle cx="382" cy="196" r="3.5" class="dot"/>
+  <text x="482" y="203" class="sym">C</text>
+  <text x="506" y="202" class="note">= (A·B)'（与非）</text>
+
+  <!-- NMOS top (series, driven by B) -->
+  <path class="w" d="M332 196 V246"/>
+  <path class="w" d="M294 246 V274"/>
+  <path class="w" d="M300 240 V280"/>
+  <path class="w" d="M300 246 H332"/>
+  <path class="w" d="M300 274 H332"/>
+
+  <!-- NMOS bottom (series, driven by A) -->
+  <path class="w" d="M332 274 V304"/>
+  <path class="w" d="M294 304 V332"/>
+  <path class="w" d="M300 298 V338"/>
+  <path class="w" d="M300 304 H332"/>
+  <path class="w" d="M300 332 H332"/>
+
+  <!-- GND -->
+  <path class="w" d="M332 332 V372"/>
+  <path class="w" d="M316 372 H348"/>
+  <path class="w" d="M322 379 H342"/>
+  <path class="w" d="M327 386 H337"/>
+  <text x="360" y="380" class="lbl">GND（地，0 V）</text>
+
+  <!-- Input A -> PMOS A and NMOS bottom -->
+  <text x="38" y="117" class="sym">A</text>
+  <path class="w" d="M56 110 H243"/>
+  <circle cx="110" cy="110" r="3.5" class="dot"/>
+  <path class="w" d="M110 110 V318"/>
+  <path class="w" d="M110 318 H294"/>
+
+  <!-- Input B -> PMOS B and NMOS top -->
+  <text x="38" y="157" class="sym">B</text>
+  <path class="w" d="M56 150 H333"/>
+  <circle cx="170" cy="150" r="3.5" class="dot"/>
+  <path class="w" d="M170 150 V260"/>
+  <path class="w" d="M170 260 H294"/>
+
+  <!-- Network labels -->
+  <text x="430" y="100" class="lbl">PMOS 并联（上拉）</text>
+  <text x="430" y="122" class="note">A、B 有一个为 0 即导通</text>
+  <text x="372" y="250" class="lbl">NMOS 串联（下拉）</text>
+  <text x="372" y="272" class="note">A、B 全为 1 才导通</text>
+
+  <!-- Legend and summary -->
+  <text x="32" y="388" class="note">● = 连接点；交叉无 ● 不相连</text>
+  <path class="w-thin" d="M32 402 H648"/>
+  <text x="32" y="422" class="note">A = 0 或 B = 0：至少一个 PMOS 导通、串联 NMOS 断开 → C = 1</text>
+  <text x="32" y="442" class="note">A = 1 且 B = 1：两个 PMOS 都截止、两个 NMOS 都导通 → C = 0</text>
+</svg>

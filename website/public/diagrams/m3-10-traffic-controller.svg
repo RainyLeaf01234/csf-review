@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">交通信号控制灯数字电路结构框图（灯输出逻辑、次态逻辑、状态寄存器）</title>
+  <desc id="desc">灯输出逻辑只看现态 q1q0，输出灯 1 到灯 4 的控制信号；次态逻辑由现态和行人按钮 X 共同决定，算出次态 q1+、q0+ 送入状态寄存器；状态寄存器由 2 个主从 D 触发器组成，在时钟控制下写入次态并把现态 q1、q0 反馈回上方两个逻辑块。X 只进入次态逻辑。</desc>
+  <rect width="760" height="460" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Lamp output logic -->
+  <rect x="120" y="56" width="180" height="94" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="210" y="86" text-anchor="middle" class="lbl">灯输出逻辑</text>
+  <text x="210" y="110" text-anchor="middle" class="note">只看现态 q1q0</text>
+  <text x="210" y="130" text-anchor="middle" class="note">（与 X 无关）</text>
+
+  <!-- Lamp outputs -->
+  <path class="w" d="M120 72 H86"/>
+  <path class="w" d="M93 66 L86 72 L93 78"/>
+  <path class="w" d="M120 96 H86"/>
+  <path class="w" d="M93 90 L86 96 L93 102"/>
+  <path class="w" d="M120 120 H86"/>
+  <path class="w" d="M93 114 L86 120 L93 126"/>
+  <path class="w" d="M120 144 H86"/>
+  <path class="w" d="M93 138 L86 144 L93 150"/>
+  <text x="80" y="77" text-anchor="end" class="lbl">灯 1</text>
+  <text x="80" y="101" text-anchor="end" class="lbl">灯 2</text>
+  <text x="80" y="125" text-anchor="end" class="lbl">灯 3</text>
+  <text x="80" y="149" text-anchor="end" class="lbl">灯 4</text>
+
+  <!-- Next-state logic -->
+  <rect x="340" y="56" width="200" height="94" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="440" y="86" text-anchor="middle" class="lbl">次态逻辑</text>
+  <text x="440" y="110" text-anchor="middle" class="note">由现态和 X 共同决定</text>
+  <text x="440" y="130" text-anchor="middle" class="note">算出 q1+、q0+</text>
+
+  <!-- X input -->
+  <text x="566" y="105" class="lbl">X（行人按钮）</text>
+  <path class="w" d="M560 100 H544"/>
+  <path class="w" d="M551 94 L544 100 L551 106"/>
+
+  <!-- State feedback bus -->
+  <path class="w" d="M290 316 H60 V210 H320 V104 H338"/>
+  <circle cx="180" cy="210" r="3.5" class="dot"/>
+  <path class="w" d="M180 210 V154"/>
+  <path class="w" d="M174 161 L180 154 L186 161"/>
+  <path class="w" d="M331 98 L338 104 L331 110"/>
+  <text x="240" y="231" text-anchor="middle" class="note">现态反馈 q1、q0</text>
+
+  <!-- Next-state outputs to register -->
+  <path class="w" d="M360 150 V276"/>
+  <path class="w" d="M354 269 L360 276 L366 269"/>
+  <text x="368" y="186" class="note">q1+</text>
+  <path class="w" d="M470 150 V276"/>
+  <path class="w" d="M464 269 L470 276 L476 269"/>
+  <text x="478" y="186" class="note">q0+</text>
+
+  <!-- State register -->
+  <rect x="290" y="280" width="230" height="76" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="405" y="306" text-anchor="middle" class="lbl">状态寄存器</text>
+  <text x="405" y="328" text-anchor="middle" class="note">2 个主从 D 触发器</text>
+  <text x="405" y="348" text-anchor="middle" class="tiny">保存现态 q1、q0</text>
+
+  <!-- Clock -->
+  <text x="126" y="342" class="lbl">时钟</text>
+  <path class="w" d="M166 336 H286"/>
+  <path class="w" d="M279 330 L286 336 L279 342"/>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 384 H728"/>
+  <text x="32" y="404" class="note">结构框图（教材图 7.26）：上方组合逻辑分两套 —— 灯输出逻辑只看现态；次态逻辑看现态和 X。</text>
+  <text x="32" y="424" class="note">状态寄存器 = 2 个主从 D 触发器：时钟有效沿写入次态 q1+、q0+，并把现态 q1、q0 反馈回上方。</text>
+  <text x="32" y="444" class="note">寄存器必须用主从 D 触发器：门控 D 锁存器在透明期会被新次态立刻穿透，不能只按时钟沿更新一次。</text>
+</svg>

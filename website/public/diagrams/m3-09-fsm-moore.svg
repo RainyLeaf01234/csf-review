@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 312" width="780" height="312" role="img" aria-labelledby="title desc">
+  <title id="title">摩尔型有限状态机结构框图</title>
+  <desc id="desc">输入 x 进入“组合逻辑电路（产生下一状态）”，其输出次态 q+ 进入状态寄存器；状态寄存器的现态 q 一路送入“组合逻辑电路（产生输出信号）”得到输出，一路反馈回“产生下一状态”的组合逻辑；时钟信号进入状态寄存器。输出只由现态决定。</desc>
+  <rect width="780" height="312" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- input box -->
+  <rect x="24" y="118" width="72" height="34" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="60" y="140" text-anchor="middle" class="lbl">输入 x</text>
+  <path class="w" d="M96 135 H112"/>
+  <path class="w" d="M105 129 L112 135 L105 141"/>
+
+  <!-- next-state logic -->
+  <rect x="116" y="100" width="170" height="70" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="201" y="128" text-anchor="middle" class="lbl">组合逻辑电路</text>
+  <text x="201" y="150" text-anchor="middle" class="note">产生下一状态</text>
+  <path class="w" d="M286 135 H332"/>
+  <path class="w" d="M325 129 L332 135 L325 141"/>
+  <text x="309" y="126" text-anchor="middle" class="note">q+</text>
+
+  <!-- state register -->
+  <rect x="336" y="100" width="120" height="70" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="396" y="128" text-anchor="middle" class="lbl">状态寄存器</text>
+  <text x="396" y="150" text-anchor="middle" class="tiny">存储现态 q</text>
+  <path class="w" d="M456 135 H502"/>
+  <path class="w" d="M495 129 L502 135 L495 141"/>
+
+  <!-- output logic -->
+  <rect x="506" y="100" width="170" height="70" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="591" y="128" text-anchor="middle" class="lbl">组合逻辑电路</text>
+  <text x="591" y="150" text-anchor="middle" class="note">产生输出信号</text>
+  <path class="w" d="M676 135 H692"/>
+  <path class="w" d="M685 129 L692 135 L685 141"/>
+
+  <!-- output box -->
+  <rect x="696" y="118" width="72" height="34" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="732" y="140" text-anchor="middle" class="lbl">输出</text>
+
+  <!-- state feedback -->
+  <circle cx="478" cy="135" r="3.5" class="dot"/>
+  <path class="w" d="M478 135 V66 H200 V96"/>
+  <path class="w" d="M194 89 L200 96 L206 89"/>
+  <text x="335" y="58" text-anchor="middle" class="note">状态反馈</text>
+  <text x="481" y="155" text-anchor="middle" class="note">q</text>
+
+  <!-- clock -->
+  <path class="w" d="M396 214 V174"/>
+  <path class="w" d="M390 181 L396 174 L402 181"/>
+  <text x="396" y="232" text-anchor="middle" class="lbl">时钟信号</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 252 H748"/>
+  <text x="32" y="272" class="note">摩尔（Moore）型：输出逻辑只接收现态 q —— 输出只由现态决定，y = λ(q)，与当前输入 x 无关。</text>
+  <text x="32" y="292" class="note">输入 x 只进入“产生下一状态”的组合逻辑：q+ = δ(q, x)，在时钟信号有效沿写入状态寄存器。</text>
+</svg>

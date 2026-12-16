@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 390" width="560" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">CMOS 反相器晶体管级电路</title>
+  <desc id="desc">上方 PMOS 源极接 VDD，下方 NMOS 源极接地；输入 A 接两个晶体管的栅极，两管漏极相连作为输出 Y。</desc>
+  <rect width="560" height="390" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- VDD rail -->
+  <text x="250" y="32" text-anchor="middle" class="lbl">VDD（电源正极，3.3 V）</text>
+  <path class="w" d="M190 52 H310"/>
+
+  <!-- PMOS (gate bubble) -->
+  <path class="w" d="M214 101 V129"/>
+  <path class="w" d="M220 95 V135"/>
+  <path class="w" d="M220 101 H250 V52"/>
+  <path class="w" d="M220 129 H250 V170"/>
+  <circle cx="207.5" cy="115" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="274" y="109" class="lbl">PMOS（上拉管）</text>
+  <text x="274" y="129" class="note">栅极低电平导通</text>
+
+  <!-- NMOS -->
+  <path class="w" d="M214 221 V249"/>
+  <path class="w" d="M220 215 V255"/>
+  <path class="w" d="M220 221 H250 V170"/>
+  <path class="w" d="M220 249 H250 V305"/>
+  <text x="274" y="231" class="lbl">NMOS（下拉管）</text>
+  <text x="274" y="251" class="note">栅极高电平导通</text>
+
+  <!-- Output node and Y -->
+  <circle cx="250" cy="170" r="3.5" class="dot"/>
+  <path class="w" d="M250 170 H390"/>
+  <text x="402" y="177" class="sym">Y</text>
+  <text x="424" y="176" class="lbl">= A'（A 取反）</text>
+
+  <!-- Input A common gate -->
+  <text x="62" y="181" class="sym">A</text>
+  <path class="w" d="M80 175 H140 V115 H203"/>
+  <path class="w" d="M140 175 V235 H214"/>
+  <circle cx="140" cy="175" r="3.5" class="dot"/>
+
+  <!-- GND -->
+  <path class="w" d="M236 305 H264"/>
+  <path class="w" d="M241 312 H259"/>
+  <path class="w" d="M246 319 H254"/>
+  <text x="276" y="315" class="lbl">GND（地，0 V）</text>
+
+  <!-- Bottom summary -->
+  <path class="w-thin" d="M32 336 H528"/>
+  <text x="40" y="356" class="note">A = 0：PMOS 导通、NMOS 截止 → Y = 1（输出被上拉到 VDD）</text>
+  <text x="40" y="377" class="note">A = 1：PMOS 截止、NMOS 导通 → Y = 0（输出被下拉到地）</text>
+</svg>

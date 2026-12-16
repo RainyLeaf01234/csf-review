@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">4 位寄存器（4 个门控 D 锁存器共用写使能 WE）</title>
+  <desc id="desc">四个门控 D 锁存器并排，每个上方是数据输入 D3、D2、D1、D0，下方是输出 Q3、Q2、Q1、Q0，底部的公共使能线 WE 同时接到四个锁存器。WE=1 时写入并透明，WE=0 时保持。</desc>
+  <rect width="720" height="350" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Block 3 -->
+  <rect x="40" y="96" width="130" height="92" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="105" y="134" text-anchor="middle" class="lbl">门控 D 锁存器</text>
+  <text x="105" y="158" text-anchor="middle" class="tiny">（第 3 位）</text>
+  <path class="w" d="M105 76 V96"/>
+  <text x="105" y="68" text-anchor="middle" class="sym">D3</text>
+  <path class="w" d="M105 188 V224"/>
+  <text x="105" y="246" text-anchor="middle" class="sym">Q3</text>
+
+  <!-- Block 2 -->
+  <rect x="210" y="96" width="130" height="92" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="275" y="134" text-anchor="middle" class="lbl">门控 D 锁存器</text>
+  <text x="275" y="158" text-anchor="middle" class="tiny">（第 2 位）</text>
+  <path class="w" d="M275 76 V96"/>
+  <text x="275" y="68" text-anchor="middle" class="sym">D2</text>
+  <path class="w" d="M275 188 V224"/>
+  <text x="275" y="246" text-anchor="middle" class="sym">Q2</text>
+
+  <!-- Block 1 -->
+  <rect x="380" y="96" width="130" height="92" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="445" y="134" text-anchor="middle" class="lbl">门控 D 锁存器</text>
+  <text x="445" y="158" text-anchor="middle" class="tiny">（第 1 位）</text>
+  <path class="w" d="M445 76 V96"/>
+  <text x="445" y="68" text-anchor="middle" class="sym">D1</text>
+  <path class="w" d="M445 188 V224"/>
+  <text x="445" y="246" text-anchor="middle" class="sym">Q1</text>
+
+  <!-- Block 0 -->
+  <rect x="550" y="96" width="130" height="92" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="615" y="134" text-anchor="middle" class="lbl">门控 D 锁存器</text>
+  <text x="615" y="158" text-anchor="middle" class="tiny">（第 0 位）</text>
+  <path class="w" d="M615 76 V96"/>
+  <text x="615" y="68" text-anchor="middle" class="sym">D0</text>
+  <path class="w" d="M615 188 V224"/>
+  <text x="615" y="246" text-anchor="middle" class="sym">Q0</text>
+
+  <!-- Common write enable bus -->
+  <text x="14" y="266" class="sym">WE</text>
+  <path class="w" d="M52 272 H570"/>
+  <circle cx="60" cy="272" r="3.5" class="dot"/>
+  <path class="w" d="M60 272 V188"/>
+  <circle cx="230" cy="272" r="3.5" class="dot"/>
+  <path class="w" d="M230 272 V188"/>
+  <circle cx="400" cy="272" r="3.5" class="dot"/>
+  <path class="w" d="M400 272 V188"/>
+  <circle cx="570" cy="272" r="3.5" class="dot"/>
+  <path class="w" d="M570 272 V188"/>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 294 H688"/>
+  <text x="32" y="314" class="note">4 位寄存器 = 4 个门控 D 锁存器，共用同一个写使能 WE；D3..D0 为 4 位输入，Q3..Q0 为 4 位输出。</text>
+  <text x="32" y="334" class="note">WE = 1：4 个锁存器同时透明，Q3..Q0 跟随 D3..D0（写入）；WE = 0：全部保持原值（数据不变）。</text>
+</svg>

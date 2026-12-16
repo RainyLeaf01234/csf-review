@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 490" width="680" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">2输入 CMOS 或非门晶体管级电路</title>
+  <desc id="desc">上方两个 PMOS 串联在 VDD 与输出之间，下方两个 NMOS 并联在输出与地之间；输入 A 接上方 PMOS 与左侧 NMOS 的栅极，输入 B 接下方 PMOS 与右侧 NMOS 的栅极，输出 Y = (A+B)'。</desc>
+  <rect width="680" height="490" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- VDD rail -->
+  <text x="341" y="34" text-anchor="middle" class="lbl">VDD（电源正极，3.3 V）</text>
+  <path class="w" d="M262 48 H420"/>
+  <circle cx="362" cy="48" r="3.5" class="dot"/>
+  <path class="w" d="M362 48 V98"/>
+
+  <!-- PMOS 1 (top of series stack, driven by A) -->
+  <path class="w" d="M324 98 V126"/>
+  <path class="w" d="M330 92 V132"/>
+  <path class="w" d="M330 98 H362"/>
+  <path class="w" d="M330 126 H362"/>
+  <circle cx="317.5" cy="112" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+
+  <!-- PMOS 2 (bottom of series stack, driven by B) -->
+  <path class="w" d="M362 126 V170"/>
+  <path class="w" d="M324 170 V198"/>
+  <path class="w" d="M330 164 V204"/>
+  <path class="w" d="M330 170 H362"/>
+  <path class="w" d="M330 198 H362"/>
+  <circle cx="317.5" cy="184" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+
+  <!-- PMOS drain to output node -->
+  <path class="w" d="M362 198 V244"/>
+
+  <!-- Output line Y -->
+  <path class="w" d="M304 244 H500"/>
+  <circle cx="362" cy="244" r="3.5" class="dot"/>
+  <circle cx="444" cy="244" r="3.5" class="dot"/>
+  <text x="512" y="251" class="sym">Y</text>
+  <text x="536" y="250" class="note">= (A+B)'（或非）</text>
+
+  <!-- NMOS A (left parallel branch) -->
+  <path class="w" d="M266 298 V326"/>
+  <path class="w" d="M272 292 V332"/>
+  <path class="w" d="M272 298 H304"/>
+  <path class="w" d="M272 326 H304"/>
+  <path class="w" d="M304 298 V244"/>
+  <path class="w" d="M304 326 V386"/>
+  <path class="w" d="M288 386 H320"/>
+  <path class="w" d="M295 393 H313"/>
+  <path class="w" d="M300 400 H308"/>
+
+  <!-- NMOS B (right parallel branch) -->
+  <path class="w" d="M406 298 V326"/>
+  <path class="w" d="M412 292 V332"/>
+  <path class="w" d="M412 298 H444"/>
+  <path class="w" d="M412 326 H444"/>
+  <path class="w" d="M444 298 V244"/>
+  <path class="w" d="M444 326 V386"/>
+  <path class="w" d="M428 386 H460"/>
+  <path class="w" d="M435 393 H453"/>
+  <path class="w" d="M440 400 H448"/>
+
+  <!-- Input A -> PMOS 1 and NMOS A -->
+  <text x="36" y="118" class="sym">A</text>
+  <path class="w" d="M52 112 H313"/>
+  <circle cx="80" cy="112" r="3.5" class="dot"/>
+  <path class="w" d="M80 112 V312"/>
+  <path class="w" d="M80 312 H266"/>
+
+  <!-- Input B -> PMOS 2 and NMOS B -->
+  <text x="36" y="190" class="sym">B</text>
+  <path class="w" d="M52 184 H313"/>
+  <circle cx="140" cy="184" r="3.5" class="dot"/>
+  <path class="w" d="M140 184 V272"/>
+  <path class="w" d="M140 272 H386"/>
+  <path class="w" d="M386 272 V312"/>
+  <path class="w" d="M386 312 H406"/>
+
+  <!-- Network labels -->
+  <text x="412" y="100" class="lbl">PMOS 串联（上拉）</text>
+  <text x="412" y="122" class="note">A、B 全为 0 才导通</text>
+  <text x="474" y="205" class="lbl">NMOS 并联（下拉）</text>
+  <text x="474" y="227" class="note">任一为 1 即导通</text>
+  <text x="486" y="382" class="note">GND（地，0 V）</text>
+
+  <!-- Legend and summary -->
+  <text x="32" y="418" class="note">● = 连接点；交叉无 ● 不相连</text>
+  <path class="w-thin" d="M32 432 H648"/>
+  <text x="32" y="452" class="note">A = 0 且 B = 0：两个 PMOS 都导通、两个 NMOS 都截止 → Y = 1</text>
+  <text x="32" y="472" class="note">A、B 有一个为 1：对应 NMOS 导通、串联 PMOS 断开 → Y = 0</text>
+</svg>

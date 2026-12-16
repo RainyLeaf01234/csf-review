@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">主从 D 触发器（主锁存器 A 与从锁存器 B）</title>
+  <desc id="desc">输入 D 进入主锁存器 A，A 的输出 Q_A 进入从锁存器 B，B 的输出为 Q。时钟 CLK 经非门取反后作为 A 的写使能 WE_A = CLK'，同时直接作为 B 的写使能 WE_B = CLK。CLK=0 时 A 透明、B 保持；CLK 上升沿时 A 锁存 D、B 透明，Q 更新为 A 的值。</desc>
+  <rect width="720" height="350" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- D input -->
+  <text x="40" y="126" class="sym">D</text>
+  <path class="w" d="M58 120 H180"/>
+
+  <!-- Master latch A -->
+  <rect x="180" y="80" width="180" height="90" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="270" y="112" text-anchor="middle" class="lbl">主锁存器 A</text>
+  <text x="270" y="134" text-anchor="middle" class="tiny">门控 D 锁存器</text>
+  <text x="270" y="158" text-anchor="middle" class="tiny">WE_A = CLK'</text>
+
+  <!-- Q_A wire between latches -->
+  <path class="w" d="M360 120 H440"/>
+  <text x="400" y="112" text-anchor="middle" class="note">Q_A</text>
+
+  <!-- Slave latch B -->
+  <rect x="440" y="80" width="180" height="90" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="530" y="112" text-anchor="middle" class="lbl">从锁存器 B</text>
+  <text x="530" y="134" text-anchor="middle" class="tiny">门控 D 锁存器</text>
+  <text x="530" y="158" text-anchor="middle" class="tiny">WE_B = CLK</text>
+
+  <!-- Q output -->
+  <path class="w" d="M620 120 H668"/>
+  <text x="680" y="127" class="sym">Q</text>
+
+  <!-- Clock network -->
+  <text x="26" y="252" class="sym">CLK</text>
+  <path class="w" d="M72 246 H510"/>
+  <circle cx="120" cy="246" r="3.5" class="dot"/>
+  <path class="w" d="M120 246 V214 H150"/>
+  <rect x="150" y="200" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="168" y="220" text-anchor="middle" class="gate">1</text>
+  <circle cx="191" cy="214" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M196 214 H270 V170"/>
+  <text x="232" y="206" class="note">CLK'</text>
+  <circle cx="500" cy="246" r="3.5" class="dot"/>
+  <path class="w" d="M500 246 V170"/>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 276 H688"/>
+  <text x="32" y="296" class="note">主从 D 触发器 = 主锁存器 A（WE_A = CLK'）+ 从锁存器 B（WE_B = CLK），两者使能相反。</text>
+  <text x="32" y="316" class="note">CLK = 0：A 透明（Q_A 跟着 D）、B 保持 → Q 不变；CLK 0→1（上升沿）：A 锁存此刻的 D，B 透明 → Q = Q_A。</text>
+  <text x="32" y="336" class="note">CLK = 1 期间：A 保持、B 的输出也不变 → Q 只在上升沿更新一次（边沿触发）。</text>
+</svg>

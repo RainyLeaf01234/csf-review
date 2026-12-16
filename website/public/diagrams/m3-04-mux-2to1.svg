@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 326" width="680" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">2 选 1 多路选择器门级电路</title>
+  <desc id="desc">输入 S 经非门得到 S'；上方与门计算 S'·A，下方与门计算 S·B，两路送入或门得到 Y = S'·A + S·B。S=0 时选 A，S=1 时选 B。</desc>
+  <rect width="680" height="326" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Inputs -->
+  <text x="40" y="86" class="sym">A</text>
+  <path class="w" d="M56 80 H280"/>
+
+  <text x="40" y="206" class="sym">B</text>
+  <path class="w" d="M56 200 H280"/>
+
+  <text x="10" y="230" class="sym">S</text>
+  <path class="w" d="M26 224 H280"/>
+  <circle cx="34" cy="224" r="3.5" class="dot"/>
+  <path class="w" d="M34 224 V104"/>
+  <path class="w" d="M34 104 H214"/>
+
+  <!-- NOT gate for S' -->
+  <rect x="214" y="90" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="232" y="110" text-anchor="middle" class="gate">1</text>
+  <circle cx="255" cy="104" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M260 104 H280"/>
+
+  <!-- AND 1: S' * A -->
+  <rect x="280" y="67" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="312" y="99" text-anchor="middle" class="gate">&amp;</text>
+  <path class="w" d="M344 92 H378 V140 H408"/>
+  <text x="350" y="84" class="note">S'·A</text>
+
+  <!-- AND 2: S * B -->
+  <rect x="280" y="187" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="312" y="219" text-anchor="middle" class="gate">&amp;</text>
+  <path class="w" d="M344 212 H378 V164 H408"/>
+  <text x="350" y="206" class="note">S·B</text>
+
+  <!-- OR gate -->
+  <rect x="408" y="127" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="440" y="158" text-anchor="middle" class="gate">≥1</text>
+  <path class="w" d="M472 152 H520"/>
+  <text x="532" y="159" class="sym">Y</text>
+  <text x="556" y="158" class="note">= S'·A + S·B</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 266 H648"/>
+  <text x="32" y="286" class="note">S = 0：S' = 1，上方与门开通、下方封锁 → Y = A（选中 A）</text>
+  <text x="32" y="306" class="note">S = 1：S' = 0，下方与门开通 → Y = B（选中 B）；即 Y = S'·A + S·B</text>
+</svg>

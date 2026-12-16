@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img" aria-labelledby="title desc">
+  <title id="title">半加器门级电路</title>
+  <desc id="desc">输入 A、B 同时送入异或门和与门：异或门输出本位和 S = A⊕B，与门输出进位 C = A·B。</desc>
+  <rect width="560" height="270" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Inputs -->
+  <text x="36" y="70" class="sym">A</text>
+  <path class="w" d="M52 64 H188"/>
+  <circle cx="80" cy="64" r="3.5" class="dot"/>
+  <path class="w" d="M80 64 V198"/>
+  <path class="w" d="M80 198 H188"/>
+
+  <text x="36" y="94" class="sym">B</text>
+  <path class="w" d="M52 88 H188"/>
+  <circle cx="110" cy="88" r="3.5" class="dot"/>
+  <path class="w" d="M110 88 V174"/>
+  <path class="w" d="M110 174 H188"/>
+
+  <!-- XOR gate: S -->
+  <rect x="188" y="51" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="220" y="82" text-anchor="middle" class="gate">=1</text>
+  <path class="w" d="M252 76 H320"/>
+  <text x="332" y="83" class="sym">S</text>
+  <text x="356" y="82" class="note">= A ⊕ B（半加和）</text>
+
+  <!-- AND gate: C -->
+  <rect x="188" y="161" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="220" y="192" text-anchor="middle" class="gate">&amp;</text>
+  <path class="w" d="M252 186 H320"/>
+  <text x="332" y="193" class="sym">C</text>
+  <text x="356" y="192" class="note">= A·B（进位）</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 226 H528"/>
+  <text x="32" y="246" class="note">● = 连接点；交叉无 ● 不相连。半加器只算本位和 S 与向高位的进位 C，</text>
+  <text x="32" y="264" class="note">不考虑低位来的进位（加上 Cin 就是全加器）。</text>
+</svg>

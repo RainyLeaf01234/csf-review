@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-labelledby="title desc">
+  <title id="title">4×2 存储器简化框图（地址译码、4×2 存储阵列、2 个 4 选 1 多路选择器）</title>
+  <desc id="desc">地址 A[1:0] 进入 2 线 - 4 线地址译码器，产生 4 条字线 W0..W3 送入 4×2 存储阵列；写使能 WE 与写入数据 D[1:0] 送入阵列；读出时阵列中选中的字经 2 个 4 选 1 多路选择器（由 A[1:0] 选择）送到 Q[1:0]。阵列含 4 字 × 2 位 = 8 个存储元。</desc>
+  <rect width="720" height="460" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <!-- A[1:0] input -->
+  <text x="20" y="88" class="lbl">A[1:0]</text>
+  <path class="w" d="M20 105 H66"/>
+  <path class="w" d="M58 99 L66 105 L58 111"/>
+
+  <!-- Address decoder -->
+  <rect x="70" y="62" width="180" height="88" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="160" y="98" text-anchor="middle" class="lbl">地址译码器</text>
+  <text x="160" y="122" text-anchor="middle" class="tiny">2 线 - 4 线</text>
+
+  <!-- Word lines -->
+  <path class="w" d="M250 106 H314"/>
+  <path class="w" d="M306 100 L314 106 L306 112"/>
+  <text x="258" y="98" class="note">W0..W3</text>
+  <text x="258" y="128" class="tiny">（字线）</text>
+
+  <!-- WE input -->
+  <text x="24" y="186" class="lbl">WE（写使能）</text>
+  <path class="w" d="M132 180 H314"/>
+  <path class="w" d="M306 174 L314 180 L306 186"/>
+
+  <!-- Memory array 4x2 -->
+  <rect x="320" y="56" width="260" height="150" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="450" y="78" text-anchor="middle" class="note">4×2 存储阵列（8 个存储元）</text>
+  <!-- row 0 -->
+  <rect x="344" y="90" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="398" y="104" text-anchor="middle" class="tiny">存储元</text>
+  <rect x="466" y="90" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="520" y="104" text-anchor="middle" class="tiny">存储元</text>
+  <!-- row 1 -->
+  <rect x="344" y="118" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="398" y="132" text-anchor="middle" class="tiny">存储元</text>
+  <rect x="466" y="118" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="520" y="132" text-anchor="middle" class="tiny">存储元</text>
+  <!-- row 2 -->
+  <rect x="344" y="146" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="398" y="160" text-anchor="middle" class="tiny">存储元</text>
+  <rect x="466" y="146" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="520" y="160" text-anchor="middle" class="tiny">存储元</text>
+  <!-- row 3 -->
+  <rect x="344" y="174" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="398" y="188" text-anchor="middle" class="tiny">存储元</text>
+  <rect x="466" y="174" width="108" height="20" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
+  <text x="520" y="188" text-anchor="middle" class="tiny">存储元</text>
+
+  <!-- D[1:0] write data input -->
+  <text x="612" y="171" class="lbl">D[1:0]</text>
+  <text x="612" y="198" class="tiny">（写入数据）</text>
+  <path class="w" d="M690 180 H586"/>
+  <path class="w" d="M593 174 L586 180 L593 186"/>
+
+  <!-- Array to MUX -->
+  <path class="w" d="M450 206 V238"/>
+  <path class="w" d="M444 231 L450 238 L456 231"/>
+  <text x="462" y="228" class="note">选中的字（2 位）</text>
+
+  <!-- MUX block -->
+  <rect x="320" y="242" width="260" height="62" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="450" y="272" text-anchor="middle" class="lbl">2 个 4 选 1 多路选择器（每位一个）</text>
+  <text x="450" y="293" text-anchor="middle" class="tiny">由地址 A[1:0] 从 4 个字中选出 1 个字</text>
+
+  <!-- A[1:0] to MUX -->
+  <text x="226" y="279" class="lbl">A[1:0]</text>
+  <path class="w" d="M288 273 H314"/>
+  <path class="w" d="M306 267 L314 273 L306 279"/>
+
+  <!-- Q output -->
+  <path class="w" d="M450 304 V338"/>
+  <path class="w" d="M444 331 L450 338 L456 331"/>
+  <text x="450" y="360" text-anchor="middle" class="lbl">Q[1:0]（读出的数据）</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 384 H688"/>
+  <text x="32" y="404" class="note">● 写：地址 A[1:0] 经译码器选中一条字线 Wi，WE 与 Wi 同时有效时，D[1:0] 写入该字的 2 个存储元。</text>
+  <text x="32" y="424" class="note">● 读：被选中的字经 2 个 4 选 1 多路选择器（每位一个，由 A[1:0] 选择）送到 Q[1:0]。</text>
+  <text x="32" y="444" class="note">简化示意（非逐线电路图）：4 个字 × 2 位 = 8 个存储元；地址空间 = 4，寻址能力 = 2 位，总容量 = 8 位。</text>
+</svg>

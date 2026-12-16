@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 346" width="720" height="346" role="img" aria-labelledby="title desc">
+  <title id="title">全加器门级电路（异或门与与非门）</title>
+  <desc id="desc">XOR1 计算 X1 = A⊕B；XOR2 计算 S = X1⊕Cin；NAND1 计算 (X1·Cin)'，NAND2 计算 (A·B)'，再经 NAND3 得到 Cout = (N1·N2)' = X1·Cin + A·B。</desc>
+  <rect width="720" height="346" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Inputs A, B -->
+  <text x="28" y="70" class="sym">A</text>
+  <path class="w" d="M46 64 H136"/>
+  <circle cx="64" cy="64" r="3.5" class="dot"/>
+  <path class="w" d="M64 64 V246"/>
+  <path class="w" d="M64 246 H136"/>
+
+  <text x="28" y="94" class="sym">B</text>
+  <path class="w" d="M46 88 H136"/>
+  <circle cx="86" cy="88" r="3.5" class="dot"/>
+  <path class="w" d="M86 88 V222"/>
+  <path class="w" d="M86 222 H136"/>
+
+  <!-- Cin -->
+  <text x="18" y="138" class="sym">Cin</text>
+  <path class="w" d="M62 132 H300 V100 H328"/>
+  <circle cx="140" cy="132" r="3.5" class="dot"/>
+  <path class="w" d="M140 132 V188"/>
+  <path class="w" d="M140 188 H328"/>
+
+  <!-- XOR1: X1 = A xor B -->
+  <rect x="136" y="51" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="168" y="82" text-anchor="middle" class="gate">=1</text>
+  <path class="w" d="M200 76 H328"/>
+  <circle cx="250" cy="76" r="3.5" class="dot"/>
+  <path class="w" d="M250 76 V164"/>
+  <path class="w" d="M250 164 H328"/>
+  <text x="208" y="68" class="note">X1</text>
+
+  <!-- XOR2: S = X1 xor Cin -->
+  <rect x="328" y="63" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="360" y="94" text-anchor="middle" class="gate">=1</text>
+  <path class="w" d="M392 88 H520"/>
+  <text x="532" y="95" class="sym">S</text>
+  <text x="556" y="94" class="note">= A ⊕ B ⊕ Cin</text>
+
+  <!-- N1: NAND(X1, Cin) -->
+  <rect x="328" y="151" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="360" y="183" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="397" cy="176" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="300" y="146" class="note">N1</text>
+
+  <!-- N2: NAND(A, B) -->
+  <rect x="136" y="209" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="168" y="241" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="205" cy="234" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="108" y="204" class="note">N2</text>
+
+  <!-- N3: NAND(N1, N2) = Cout -->
+  <path class="w" d="M402 176 H440 V193 H468"/>
+  <path class="w" d="M210 234 H440 V217 H468"/>
+  <rect x="468" y="180" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="500" y="212" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="537" cy="205" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="468" y="172" class="note">N3</text>
+  <path class="w" d="M542 205 H580"/>
+  <text x="592" y="211" class="lbl">Cout</text>
+
+  <!-- Captions -->
+  <text x="32" y="276" class="note">● = 连接点；交叉无 ● 不相连。带输出泡的 &amp; 是与非门。</text>
+  <path class="w-thin" d="M32 286 H688"/>
+  <text x="32" y="306" class="note">X1 = A ⊕ B，S = X1 ⊕ Cin；N1 = (X1·Cin)'，N2 = (A·B)'，Cout = (N1·N2)' = X1·Cin + A·B = (A⊕B)Cin + AB。</text>
+  <text x="32" y="326" class="note">两个异或门（=1）依次求本位和，三个与非门（&amp; + 输出泡）合成进位。</text>
+</svg>

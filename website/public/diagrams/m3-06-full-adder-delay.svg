@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 362" width="720" height="362" role="img" aria-labelledby="title desc">
+  <title id="title">全加器传播延迟与关键路径</title>
+  <desc id="desc">在全加器门级电路上标出门延迟：异或门 3ty、与非门 2ty。红色粗线标出关键路径 A/B → XOR1 → N1 → N3 → Cout，总延迟 3+2+2 = 7ty；S 路径为 XOR1 → XOR2 = 6ty，因此 tmax = 7ty。</desc>
+  <rect width="720" height="362" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+    .crit{fill:none;stroke:#b4462a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+    .crit-n{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#b4462a}
+    .crit-s{font-family:Georgia,"Times New Roman",serif;font-size:19px;fill:#b4462a}
+  </style>
+
+  <!-- Inputs A, B -->
+  <text x="28" y="70" class="sym">A</text>
+  <path class="crit" d="M46 64 H136"/>
+  <circle cx="64" cy="64" r="3.5" class="dot"/>
+  <path class="w" d="M64 64 V246"/>
+  <path class="w" d="M64 246 H136"/>
+
+  <text x="28" y="94" class="sym">B</text>
+  <path class="crit" d="M46 88 H136"/>
+  <circle cx="86" cy="88" r="3.5" class="dot"/>
+  <path class="w" d="M86 88 V222"/>
+  <path class="w" d="M86 222 H136"/>
+
+  <!-- Cin -->
+  <text x="18" y="138" class="sym">Cin</text>
+  <path class="w" d="M62 132 H300 V100 H328"/>
+  <circle cx="140" cy="132" r="3.5" class="dot"/>
+  <path class="w" d="M140 132 V188"/>
+  <path class="w" d="M140 188 H328"/>
+
+  <!-- XOR1: X1 = A xor B (critical, 3ty) -->
+  <rect class="crit" x="136" y="51" width="64" height="50"/>
+  <text x="168" y="82" text-anchor="middle" class="gate">=1</text>
+  <text x="168" y="43" text-anchor="middle" class="crit-n">3ty</text>
+  <path class="crit" d="M200 76 H328"/>
+  <circle cx="250" cy="76" r="3.5" class="dot"/>
+  <path class="crit" d="M250 76 V164"/>
+  <path class="crit" d="M250 164 H328"/>
+  <text x="208" y="68" class="note">X1</text>
+
+  <!-- XOR2: S = X1 xor Cin (3ty) -->
+  <rect x="328" y="63" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="360" y="94" text-anchor="middle" class="gate">=1</text>
+  <text x="360" y="55" text-anchor="middle" class="note">3ty</text>
+  <path class="w" d="M392 88 H520"/>
+  <text x="532" y="95" class="sym">S</text>
+  <text x="556" y="94" class="note">= A ⊕ B ⊕ Cin</text>
+
+  <!-- N1: NAND(X1, Cin) (critical, 2ty) -->
+  <rect class="crit" x="328" y="151" width="64" height="50"/>
+  <text x="360" y="183" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="397" cy="176" r="5" fill="#fff" stroke="#b4462a" stroke-width="2.2"/>
+  <text x="360" y="143" text-anchor="middle" class="crit-n">2ty</text>
+  <text x="300" y="146" class="note">N1</text>
+
+  <!-- N2: NAND(A, B) (2ty) -->
+  <rect x="136" y="209" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="168" y="241" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="205" cy="234" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="168" y="201" text-anchor="middle" class="note">2ty</text>
+  <text x="108" y="204" class="note">N2</text>
+
+  <!-- N3: NAND(N1, N2) = Cout (critical, 2ty) -->
+  <path class="crit" d="M402 176 H440 V193 H468"/>
+  <path class="w" d="M210 234 H440 V217 H468"/>
+  <rect class="crit" x="468" y="180" width="64" height="50"/>
+  <text x="500" y="212" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="537" cy="205" r="5" fill="#fff" stroke="#b4462a" stroke-width="2.2"/>
+  <text x="500" y="172" text-anchor="middle" class="crit-n">2ty</text>
+  <text x="438" y="172" class="note">N3</text>
+  <path class="crit" d="M542 205 H580"/>
+  <text x="592" y="211" class="crit-s">Cout</text>
+
+  <!-- Captions -->
+  <text x="32" y="280" class="note">● = 连接点；交叉无 ● 不相连。红色粗线 = 关键路径（延迟最长的路径）。</text>
+  <path class="w-thin" d="M32 290 H688"/>
+  <text x="32" y="310" class="note">门延迟假设：与/或/非门 1ty，异或门 3ty ⇒ 与非门 = 与 + 非 = 2ty。</text>
+  <text x="32" y="330" class="note">Cout 路径：A/B → XOR1（3ty）→ N1（2ty）→ N3（2ty）= 7ty；S 路径：XOR1 → XOR2 = 3 + 3 = 6ty。</text>
+  <text x="32" y="350" class="note">最坏情况传播延迟 tmax = max(7ty, 6ty) = 7ty，由 A/B → … → Cout 这条关键路径决定。</text>
+</svg>

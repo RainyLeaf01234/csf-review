@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 346" width="640" height="346" role="img" aria-labelledby="title desc">
+  <title id="title">低电平有效的 R-S 锁存器（交叉耦合与非门）</title>
+  <desc id="desc">上方与非门输入 S 与反馈 B（来自 b），输出 a；下方与非门输入反馈 A（来自 a）与 R，输出 b。S=0、R=1 置位，S=1、R=0 复位，S=R=1 保持，S=R=0 禁用。</desc>
+  <rect width="640" height="346" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- S and R inputs -->
+  <text x="60" y="78" class="sym">S</text>
+  <path class="w" d="M76 72 H200"/>
+
+  <text x="60" y="242" class="sym">R</text>
+  <path class="w" d="M76 236 H200"/>
+
+  <!-- Top NAND: a = (S * b)' -->
+  <rect x="200" y="60" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="232" y="91" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="269" cy="85" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M274 85 H360"/>
+  <text x="372" y="91" class="sym">a</text>
+  <text x="412" y="91" class="note">= (S·b)'</text>
+
+  <!-- Bottom NAND: b = (R * a)' -->
+  <rect x="200" y="200" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="232" y="231" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="269" cy="225" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M274 225 H360"/>
+  <text x="372" y="231" class="sym">b</text>
+  <text x="412" y="231" class="note">= (R·a)'</text>
+
+  <!-- Cross-coupled feedback: a -> A (bottom gate top input) -->
+  <circle cx="300" cy="85" r="3.5" class="dot"/>
+  <path class="w" d="M300 85 V142 H130 V212 H200"/>
+  <text x="150" y="206" class="note">A</text>
+
+  <!-- Cross-coupled feedback: b -> B (top gate bottom input) -->
+  <circle cx="330" cy="225" r="3.5" class="dot"/>
+  <path class="w" d="M330 225 V118 H100 V96 H200"/>
+  <text x="150" y="90" class="note">B</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 270 H608"/>
+  <text x="32" y="290" class="note">● = 连接点；交叉无 ● 不相连。两个与非门交叉耦合：a = (S·b)'，b = (R·a)'。</text>
+  <text x="32" y="310" class="note">S = 0、R = 1 → 置位（a = 1、b = 0）；S = 1、R = 0 → 复位（a = 0、b = 1）。</text>
+  <text x="32" y="330" class="note">S = R = 1 → 保持 a、b 不变；S = R = 0 → 禁用（两门同时输出 1，a、b 不再互补）。</text>
+</svg>

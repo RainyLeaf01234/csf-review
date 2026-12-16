@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 536" width="700" height="536" role="img" aria-labelledby="title desc">
+  <title id="title">图 7.28 晶体管级电路（重绘示意）</title>
+  <desc id="desc">上拉网络：PMOS A 与 PMOS B 串联，再与 PMOS C 并联，接在 VDD 和输出 D 之间；下拉网络：NMOS A 与 NMOS B 并联，再与 NMOS C 串联，接在 D 和 GND 之间。输出 D 等于 ((A+B)·C)'，即 C' + A'B'。</desc>
+  <rect width="700" height="536" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- VDD rail -->
+  <text x="340" y="44" text-anchor="middle" class="lbl">VDD</text>
+  <path class="w" d="M230 56 H450"/>
+  <circle cx="292" cy="56" r="3.5" class="dot"/>
+  <circle cx="402" cy="56" r="3.5" class="dot"/>
+  <path class="w" d="M292 56 V96"/>
+  <path class="w" d="M402 56 V122"/>
+
+  <!-- PMOS A (top of left series branch) -->
+  <path class="w" d="M254 96 V124"/>
+  <path class="w" d="M260 90 V130"/>
+  <path class="w" d="M260 96 H292"/>
+  <path class="w" d="M260 124 H292"/>
+  <circle cx="247.5" cy="110" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="50" y="116" class="sym">A</text>
+  <path class="w" d="M70 110 H243"/>
+
+  <!-- PMOS B (bottom of left series branch) -->
+  <path class="w" d="M292 124 V152"/>
+  <path class="w" d="M254 152 V180"/>
+  <path class="w" d="M260 146 V186"/>
+  <path class="w" d="M260 152 H292"/>
+  <path class="w" d="M260 180 H292"/>
+  <circle cx="247.5" cy="166" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="50" y="172" class="sym">B</text>
+  <path class="w" d="M70 166 H243"/>
+
+  <!-- PMOS C (right parallel branch, gate bubbles to the right) -->
+  <path class="w" d="M402 122 H434"/>
+  <path class="w" d="M402 150 H434"/>
+  <path class="w" d="M434 116 V156"/>
+  <path class="w" d="M440 122 V150"/>
+  <circle cx="446.5" cy="136" r="4.5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="494" y="142" class="sym">C</text>
+  <path class="w" d="M451 136 H480"/>
+
+  <!-- Pull-up drains to output node -->
+  <path class="w" d="M292 180 V220"/>
+  <path class="w" d="M402 150 V220"/>
+
+  <!-- Output node D -->
+  <path class="w" d="M292 220 H520"/>
+  <circle cx="402" cy="220" r="3.5" class="dot"/>
+  <text x="532" y="227" class="sym">D</text>
+  <text x="558" y="226" class="note">= ((A+B)·C)'</text>
+
+  <!-- NMOS A (left of parallel pull-down pair) -->
+  <path class="w" d="M292 220 V260"/>
+  <path class="w" d="M254 260 V288"/>
+  <path class="w" d="M260 254 V294"/>
+  <path class="w" d="M260 260 H292"/>
+  <path class="w" d="M260 288 H292"/>
+  <text x="50" y="280" class="sym">A</text>
+  <path class="w" d="M70 274 H254"/>
+
+  <!-- NMOS B (right of parallel pull-down pair, gate to the right) -->
+  <path class="w" d="M402 220 V260"/>
+  <path class="w" d="M402 260 H434"/>
+  <path class="w" d="M402 288 H434"/>
+  <path class="w" d="M440 260 V288"/>
+  <path class="w" d="M434 254 V294"/>
+  <text x="496" y="280" class="sym">B</text>
+  <path class="w" d="M440 274 H484"/>
+
+  <!-- Pull-down sources merge -->
+  <path class="w" d="M292 288 V320 H402 V288"/>
+  <circle cx="342" cy="320" r="3.5" class="dot"/>
+  <path class="w" d="M342 320 V352"/>
+
+  <!-- NMOS C (series with the parallel pair) -->
+  <path class="w" d="M304 352 V380"/>
+  <path class="w" d="M310 346 V386"/>
+  <path class="w" d="M310 352 H342"/>
+  <path class="w" d="M310 380 H342"/>
+  <text x="50" y="372" class="sym">C</text>
+  <path class="w" d="M70 366 H304"/>
+
+  <!-- GND -->
+  <path class="w" d="M342 380 V420"/>
+  <path class="w" d="M326 420 H358"/>
+  <path class="w" d="M332 427 H352"/>
+  <path class="w" d="M337 434 H347"/>
+  <text x="370" y="430" class="lbl">GND</text>
+
+  <!-- Network labels -->
+  <text x="466" y="84" class="lbl">PMOS 上拉网络</text>
+  <text x="466" y="106" class="note">（A、B 串联）与 C 并联</text>
+  <text x="466" y="344" class="lbl">NMOS 下拉网络</text>
+  <text x="466" y="366" class="note">（A、B 并联）再与 C 串联</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 460 H668"/>
+  <text x="32" y="480" class="note">同名标号 A、B、C 在上下两处是同一条输入信号，为清晰起见分别画在各自的栅极旁。</text>
+  <text x="32" y="500" class="note">上拉导通：A = 0 且 B = 0，或 C = 0 → A'B' + C'；下拉导通：(A = 1 或 B = 1) 且 C = 1 → (A+B)·C。</text>
+  <text x="32" y="520" class="note">输出 D 位于两网络之间：下拉导通时 D = 0，否则上拉导通 D = 1 ⇒ D = ((A+B)·C)' = C' + A'B'。</text>
+</svg>

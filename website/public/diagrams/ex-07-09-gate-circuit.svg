@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 490" width="700" height="490" role="img" aria-labelledby="title desc">
+  <title id="title">图 7.30 逻辑电路（重绘示意）</title>
+  <desc id="desc">左或门输入为 A 与经反相泡的 C，输出 A + C'；右或门输入为 B 与 C，输出 B + C；两路送入与门相乘得到 D = (A + C')(B + C) = AC + BC'，相当于由 C 控制的 2 选 1 选择器：C=0 时 D=B，C=1 时 D=A。</desc>
+  <rect width="700" height="490" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Input labels A, B, C -->
+  <text x="212" y="76" text-anchor="middle" class="sym">A</text>
+  <text x="378" y="76" text-anchor="middle" class="sym">B</text>
+  <text x="622" y="116" class="sym">C</text>
+
+  <!-- C bus and taps -->
+  <path class="w" d="M244 110 H610"/>
+  <circle cx="406" cy="110" r="3.5" class="dot"/>
+
+  <!-- A wire -->
+  <path class="w" d="M212 86 V150"/>
+
+  <!-- C inverted input to left OR gate -->
+  <path class="w" d="M244 110 V138"/>
+  <circle cx="244" cy="143" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+
+  <!-- B wire and C tap to right OR gate -->
+  <path class="w" d="M378 86 V150"/>
+  <path class="w" d="M406 110 V150"/>
+
+  <!-- Left OR gate -->
+  <rect x="196" y="150" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="228" y="181" text-anchor="middle" class="gate">≥1</text>
+  <text x="190" y="176" text-anchor="end" class="note">A + C'</text>
+
+  <!-- Right OR gate -->
+  <rect x="360" y="150" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="392" y="181" text-anchor="middle" class="gate">≥1</text>
+  <text x="432" y="176" class="note">B + C</text>
+
+  <!-- OR outputs to AND gate -->
+  <path class="w" d="M228 200 V246 H340 V280"/>
+  <path class="w" d="M392 200 V246 H364 V280"/>
+
+  <!-- AND gate -->
+  <rect x="320" y="280" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="352" y="311" text-anchor="middle" class="gate">&amp;</text>
+  <text x="394" y="300" class="note">D = (A + C')(B + C)</text>
+  <text x="394" y="320" class="note">= AC + BC'（最简）</text>
+
+  <!-- Output D -->
+  <path class="w" d="M352 330 V374"/>
+  <text x="366" y="382" class="sym">D</text>
+
+  <!-- Captions -->
+  <path class="w-thin" d="M32 414 H668"/>
+  <text x="32" y="434" class="note">● = 连接点；交叉无 ● 不相连。C 从公共线上分两路：一路经反相泡进左门 → C'，一路直接进右门 → C。</text>
+  <text x="32" y="454" class="note">两路或门输出经与门相乘：D = (A + C')(B + C) = AC + BC'。</text>
+  <text x="32" y="474" class="note">功能：C 控制的 2 选 1 选择器 —— C = 0 时 D = B；C = 1 时 D = A。</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img" aria-labelledby="title desc">
+  <title id="title">异或门的门级实现电路</title>
+  <desc id="desc">输入 A 经非门得 A'，与 B 相与得到 A'·B；输入 B 经非门得 B'，与 A 相与得到 A·B'；两项再经或门输出 Y = A'B + AB'。</desc>
+  <rect width="700" height="350" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- A input and NOT_A -->
+  <text x="28" y="102" class="sym">A</text>
+  <path class="w" d="M46 96 H102"/>
+  <rect x="102" y="82" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="120" y="102" text-anchor="middle" class="gate">1</text>
+  <circle cx="143" cy="96" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M148 96 H298"/>
+  <text x="214" y="88" class="note">A'</text>
+
+  <!-- A branch to AND2 top input -->
+  <circle cx="76" cy="96" r="3.5" class="dot"/>
+  <path class="w" d="M76 96 V226"/>
+  <path class="w" d="M76 226 H298"/>
+
+  <!-- B input and NOT_B -->
+  <text x="28" y="256" class="sym">B</text>
+  <path class="w" d="M46 250 H162"/>
+  <rect x="162" y="236" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="180" y="256" text-anchor="middle" class="gate">1</text>
+  <circle cx="203" cy="250" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M208 250 H298"/>
+  <text x="216" y="242" class="note">B'</text>
+
+  <!-- B branch to AND1 bottom input -->
+  <circle cx="64" cy="250" r="3.5" class="dot"/>
+  <path class="w" d="M64 250 V120"/>
+  <path class="w" d="M64 120 H298"/>
+
+  <!-- AND1: A' * B -->
+  <rect x="298" y="83" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="330" y="115" text-anchor="middle" class="gate">&amp;</text>
+  <text x="368" y="90" class="note">A'·B</text>
+  <path class="w" d="M362 96 H400 V156 H448"/>
+
+  <!-- AND2: A * B' -->
+  <rect x="298" y="237" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="330" y="269" text-anchor="middle" class="gate">&amp;</text>
+  <text x="368" y="236" class="note">A·B'</text>
+  <path class="w" d="M362 250 H420 V180 H448"/>
+
+  <!-- OR gate -->
+  <rect x="448" y="143" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="480" y="174" text-anchor="middle" class="gate">≥1</text>
+  <path class="w" d="M512 168 H560"/>
+  <text x="572" y="175" class="sym">Y</text>
+  <text x="596" y="174" class="note">= A'·B + A·B'</text>
+
+  <!-- Legend and formula -->
+  <path class="w-thin" d="M32 290 H648"/>
+  <text x="32" y="310" class="note">● = 连接点；交叉无 ● 不相连。先“取反并相与”得到两个乘积项，再用或门相加：Y = A'B + AB' = A ⊕ B。</text>
+  <text x="32" y="332" class="note">A、B 不同时为 1 时 Y = 1；相同时 Y = 0。异或门（=1 符号）就是这一电路的简化画法。</text>
+</svg>

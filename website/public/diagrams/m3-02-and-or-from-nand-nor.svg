@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">用与非门、或非门加非门构成与门和或门</title>
+  <desc id="desc">上排：与非门输出串一个非门得到与门 Y1 = A·B；中排：或非门输出串一个非门得到或门 Y2 = A+B；下排：3 输入与门由两个 2 输入与门级联实现，先算 A·B 再与 C 相与得到 D。</desc>
+  <rect width="720" height="480" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:19px;fill:#26231f}
+    .gate{font-family:Georgia,"Times New Roman",serif;font-size:20px;fill:#26231f}
+    .dot{fill:#26231f}
+  </style>
+
+  <!-- Row 1: NAND + NOT = AND -->
+  <text x="40" y="104" class="sym">A</text>
+  <text x="40" y="128" class="sym">B</text>
+  <path class="w" d="M56 98 H138"/>
+  <path class="w" d="M56 122 H138"/>
+  <rect x="138" y="85" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="170" y="117" text-anchor="middle" class="gate">&amp;</text>
+  <circle cx="207" cy="110" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M212 110 H280"/>
+  <rect x="280" y="96" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="298" y="116" text-anchor="middle" class="gate">1</text>
+  <circle cx="321" cy="110" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M326 110 H396"/>
+  <text x="406" y="116" class="lbl">Y1 = A·B</text>
+  <text x="56" y="164" class="note">与非门 + 非门：Y1 = ((A·B)')' = A·B，等效为一个与门</text>
+
+  <!-- Row 2: NOR + NOT = OR -->
+  <text x="40" y="256" class="sym">A</text>
+  <text x="40" y="280" class="sym">B</text>
+  <path class="w" d="M56 250 H138"/>
+  <path class="w" d="M56 274 H138"/>
+  <rect x="138" y="237" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="170" y="268" text-anchor="middle" class="gate">≥1</text>
+  <circle cx="207" cy="262" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M212 262 H280"/>
+  <rect x="280" y="248" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="298" y="268" text-anchor="middle" class="gate">1</text>
+  <circle cx="321" cy="262" r="5" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <path class="w" d="M326 262 H396"/>
+  <text x="406" y="268" class="lbl">Y2 = A+B</text>
+  <text x="56" y="316" class="note">或非门 + 非门：Y2 = ((A+B)')' = A+B，等效为一个或门</text>
+
+  <!-- Row 3: 3-input AND from two 2-input AND gates -->
+  <text x="56" y="348" class="lbl">3 输入与门 = 两个 2 输入与门级联</text>
+  <text x="40" y="382" class="sym">A</text>
+  <text x="40" y="406" class="sym">B</text>
+  <text x="40" y="434" class="sym">C</text>
+  <path class="w" d="M56 376 H148"/>
+  <path class="w" d="M56 400 H148"/>
+  <path class="w" d="M56 428 H320"/>
+  <rect x="148" y="363" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="180" y="395" text-anchor="middle" class="gate">&amp;</text>
+  <path class="w" d="M212 388 H320"/>
+  <rect x="320" y="383" width="64" height="50" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="352" y="415" text-anchor="middle" class="gate">&amp;</text>
+  <path class="w" d="M384 408 H450"/>
+  <text x="460" y="414" class="lbl">D = (A·B)·C</text>
+</svg>
