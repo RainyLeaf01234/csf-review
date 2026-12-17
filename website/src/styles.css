@@ -737,6 +737,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   .markdown-body th, .markdown-body td { padding: 10px 12px; }
   .diagram-figure { margin: 24px 0; padding: 14px; }
   .diagram-figure figcaption { font-size: 12px; }
+  /* 示意图按 720 宽画布绘制，缩到手机宽度后图内文字只剩约 5px */
+  .markdown-body figure.diagram-figure img { min-width: 560px; }
+  .exercise-page .markdown-body p:has(> img) { overflow-x: auto; }
+  .exercise-page .markdown-body p > img { max-width: none; }
   .examples-section { margin-top: 56px; padding-top: 32px; }
   .content-section-heading { gap: 12px; margin-bottom: 24px; }
   .content-section-heading h2 { font-size: 26px; }
