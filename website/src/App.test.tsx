@@ -308,4 +308,21 @@ describe('复习网站核心链路', () => {
     expect(earlyExercise.container.querySelector('article.exercise-page')).not.toHaveClass('light-code');
     earlyExercise.unmount();
   });
+
+  it('首页底部提供 GitHub Star 与意见反馈两个外部入口且不重复', () => {
+    const { container } = renderAt('/');
+
+    const star = screen.getByRole('link', { name: /喜欢这个项目？给它一个 Star。/ });
+    expect(star).toHaveAttribute('href', 'https://github.com/RainyLeaf01234/csf-review');
+    expect(star).toHaveAttribute('target', '_blank');
+    expect(star).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const feedback = screen.getByRole('link', { name: /发现问题或有改进建议？欢迎告诉我。/ });
+    expect(feedback).toHaveAttribute('href', 'https://github.com/RainyLeaf01234/csf-review/issues/new');
+    expect(feedback).toHaveAttribute('target', '_blank');
+    expect(feedback).toHaveAttribute('rel', 'noopener noreferrer');
+
+    expect(container.querySelectorAll('a[href^="https://github.com/RainyLeaf01234/csf-review"]')).toHaveLength(2);
+    expect(container.querySelectorAll('.support-link svg')).toHaveLength(3);
+  });
 });
