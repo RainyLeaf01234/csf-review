@@ -22,8 +22,8 @@
   <path class="guide" d="M184 58 V292"/>
   <path class="guide" d="M284 76 V218"/>
   <path class="guide" d="M384 76 V218"/>
-  <path class="guide" d="M484 76 V218"/>
-  <path class="guide" d="M584 76 V218"/>
+  <path class="guide" d="M484 76 V108 M484 138 V218"/>
+  <path class="guide" d="M584 76 V108 M584 138 V218"/>
 
   <!-- I-type -->
   <text x="16" y="118" class="lbl">I 型</text>

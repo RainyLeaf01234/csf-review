@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" width="720" height="396" role="img" aria-labelledby="title desc">
+  <title id="title">TRAP 的执行流程：五个阶段与向量表查表</title>
+  <desc id="desc">左列七个步骤框：取指（PC 变为 x40000024）、译码（取出向量 x06）、有效地址（向量扩展后左移 2 位得 x00000018）、访存（MAR=x00000018，MDR←x00002500）、写回（R31←x40000024，PC←x00002500）、执行服务例程 GETC、末尾 JR R31 返回 x40000024。右上是向量表片段：x00000018 → x00002500（TRAP x06）、x0000001C → x00002900（TRAP x07）、x00000024 → x00003100（TRAP x09）。右下是用户程序演示地址：x40000020 处为 TRAP x06，x40000024 是下一条指令，R31 指向这里。</desc>
+  <rect width="720" height="384" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.4}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .f12{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .code{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:12px;fill:#26231f}
+    .hl{fill:#b4462a}
+    .box-hl{fill:#fbf1ec;stroke:#b4462a;stroke-width:1.6}
+  </style>
+
+  <text x="28" y="30" class="lbl">TRAP 的执行流程：五个阶段 + 服务例程 + 返回（以 TRAP x06 为例）</text>
+
+  <!-- flow boxes: x=28,w=374,h=32, y=46,88,130,172,214,256,298 -->
+  <rect class="box" x="28" y="46" width="374" height="32"/>
+  <text x="42" y="67" class="f12">① 取指：PC ← PC + 4，取指后 PC = x40000024</text>
+  <rect class="box" x="28" y="88" width="374" height="32"/>
+  <text x="42" y="109" class="f12">② 译码：识别出 TRAP，取出向量号 x06</text>
+  <rect class="box" x="28" y="130" width="374" height="32"/>
+  <text x="42" y="151" class="f12">③ 有效地址：向量扩展后左移 2 位 → x00000018</text>
+  <rect class="box" x="28" y="172" width="374" height="32"/>
+  <text x="42" y="193" class="f12">④ 访存：按 MAR=x00000018 读表项，MDR ← x00002500</text>
+  <rect class="box-hl" x="28" y="214" width="374" height="32"/>
+  <text x="42" y="235" class="f12">⑤ 写回：R31 ← x40000024（下一条地址）；PC ← x00002500</text>
+  <rect class="box" x="28" y="256" width="374" height="32"/>
+  <text x="42" y="277" class="f12">⑥ 执行服务例程 GETC（x00002500）：轮询 KBSR，读字符入 R4</text>
+  <rect class="box-hl" x="28" y="298" width="374" height="32"/>
+  <text x="42" y="319" class="f12">⑦ JR R31（RET）：PC ← R31 = x40000024，回到下一条</text>
+
+  <path class="w" d="M215 78 V84"/><path class="w" d="M211 82 L215 86 L219 82"/>
+  <path class="w" d="M215 120 V126"/><path class="w" d="M211 124 L215 128 L219 124"/>
+  <path class="w" d="M215 162 V168"/><path class="w" d="M211 166 L215 170 L219 166"/>
+  <path class="w" d="M215 204 V210"/><path class="w" d="M211 208 L215 212 L219 208"/>
+  <path class="w" d="M215 246 V252"/><path class="w" d="M211 250 L215 254 L219 250"/>
+  <path class="w" d="M215 288 V294"/><path class="w" d="M211 292 L215 296 L219 292"/>
+
+  <!-- vector table -->
+  <text x="418" y="56" class="field">向量表：x00000000—x000003FF</text>
+  <text x="418" y="74" class="tiny">256 项 × 4 字节；表项地址 = 向量号 × 4</text>
+  <rect class="box" x="418" y="82" width="274" height="118"/>
+  <text x="428" y="99" class="tiny">表项地址 → 表项内容（例程首址）</text>
+  <text x="428" y="120" class="code hl">x00000018 → x00002500</text>
+  <text x="686" y="120" text-anchor="end" class="tiny hl">TRAP x06</text>
+  <text x="428" y="144" class="code">x0000001C → x00002900</text>
+  <text x="686" y="144" text-anchor="end" class="tiny">TRAP x07</text>
+  <text x="428" y="168" class="code">x00000024 → x00003100</text>
+  <text x="686" y="168" text-anchor="end" class="tiny">TRAP x09</text>
+  <text x="428" y="190" class="note">⋮</text>
+
+  <!-- user program -->
+  <rect class="box" x="418" y="212" width="274" height="72"/>
+  <text x="428" y="230" class="tiny">用户程序（演示地址，非教材原值）</text>
+  <text x="428" y="251" class="code">x40000020: TRAP x06</text>
+  <text x="428" y="270" class="code">x40000024: 下一条指令  ← R31</text>
+
+  <!-- notes -->
+  <path class="w-thin" d="M28 346 H692"/>
+  <text x="28" y="364" class="note">● 五个阶段：取指 → 译码 → 算有效地址（向量 × 4）→ 访存读表项 → 写回（R31 存返回地址、PC 取表项）。</text>
+  <text x="28" y="382" class="note">● R31 保存的是 TRAP 的下一条指令地址（取指后的 PC），不是 TRAP 自身；例程末尾 JR R31 回到这里。</text>
+</svg>

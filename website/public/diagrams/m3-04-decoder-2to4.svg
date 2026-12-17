@@ -14,7 +14,7 @@
 
   <!-- Inputs and inverters -->
   <text x="26" y="60" class="sym">A1</text>
-  <path class="w" d="M46 54 H110"/>
+  <path class="w" d="M54 54 H110"/>
   <circle cx="90" cy="54" r="3.5" class="dot"/>
   <rect x="110" y="40" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
   <text x="128" y="60" text-anchor="middle" class="gate">1</text>
@@ -22,7 +22,7 @@
   <path class="w" d="M156 54 H172"/>
 
   <text x="26" y="106" class="sym">A0</text>
-  <path class="w" d="M46 100 H270"/>
+  <path class="w" d="M54 100 H270"/>
   <circle cx="250" cy="100" r="3.5" class="dot"/>
   <rect x="270" y="86" width="36" height="28" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
   <text x="288" y="106" text-anchor="middle" class="gate">1</text>

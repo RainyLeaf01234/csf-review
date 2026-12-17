@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" width="720" height="352" role="img" aria-labelledby="title desc">
+  <title id="title">栈版 n! 的递归跟踪：最深时与返回 main 后的栈</title>
+  <desc id="desc">左右两栏。左栏：最深时（第 3 层进入后），运行时栈自上而下（地址递增）为 x3000000C=x40000034（R29 指向，栈顶）、x30000010=1、x30000014=x40000034、x30000018=2、x3000001C=x40000010、x30000020=3、x30000024=……（初始 R29）；右侧括号标出第 3 层 F(1)、第 2 层 F(2)、第 1 层 F(3)，每层 2 个字。右栏：返回 main 后，同样的 6 个值以灰色残留，R29 指回 x30000024；右侧列出 R1=3、R2=6、R29=x30000024、R31=x40000010。</desc>
+  <rect width="720" height="352" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.15;stroke-linecap:round}
+    .panel{fill:none;stroke:#d9d3c9;stroke-width:1.2}
+    .cell{fill:#fff;stroke:#26231f;stroke-width:1.4}
+    .cell-hl{fill:#fbf1ec;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .n12{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .code{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11px;fill:#26231f}
+    .c11{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:10px;fill:#746d63}
+    .c13{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:13px;fill:#26231f}
+    .hl{fill:#b4462a}
+    .res{fill:#a39b90}
+  </style>
+
+  <text x="28" y="30" class="lbl">栈版 n! 的递归跟踪：每层压入 r1、r31 各一个字</text>
+
+  <!-- left panel -->
+  <rect class="panel" x="28" y="40" width="324" height="206"/>
+  <text x="42" y="60" class="field">(1) 最深时：第 3 层进入后（执行 0E 行后）</text>
+
+  <text x="118" y="83" text-anchor="end" class="c11">x3000000C</text>
+  <text x="118" y="105" text-anchor="end" class="c11">x30000010</text>
+  <text x="118" y="127" text-anchor="end" class="c11">x30000014</text>
+  <text x="118" y="149" text-anchor="end" class="c11">x30000018</text>
+  <text x="118" y="171" text-anchor="end" class="c11">x3000001C</text>
+  <text x="118" y="193" text-anchor="end" class="c11">x30000020</text>
+  <text x="118" y="215" text-anchor="end" class="c11">x30000024</text>
+
+  <rect class="cell-hl" x="128" y="68" width="116" height="22"/>
+  <rect class="cell-hl" x="128" y="90" width="116" height="22"/>
+  <rect class="cell" x="128" y="112" width="116" height="22"/>
+  <rect class="cell" x="128" y="134" width="116" height="22"/>
+  <rect class="cell" x="128" y="156" width="116" height="22"/>
+  <rect class="cell" x="128" y="178" width="116" height="22"/>
+  <rect class="cell" x="128" y="200" width="116" height="22"/>
+
+  <text x="186" y="83" text-anchor="middle" class="code hl">x40000034</text>
+  <text x="186" y="105" text-anchor="middle" class="code hl">1</text>
+  <text x="186" y="127" text-anchor="middle" class="code">x40000034</text>
+  <text x="186" y="149" text-anchor="middle" class="code">2</text>
+  <text x="186" y="171" text-anchor="middle" class="code">x40000010</text>
+  <text x="186" y="193" text-anchor="middle" class="code">3</text>
+  <text x="186" y="215" text-anchor="middle" class="note">……</text>
+
+  <text x="58" y="90" text-anchor="end" class="c13 hl">R29</text>
+  <path class="w" d="M62 86 H122"/>
+  <path class="w" d="M121 82 L128 86 L121 90"/>
+
+  <path class="w-thin" d="M252 70 H248 M252 112 H248 M252 70 V112"/>
+  <text x="258" y="84" class="n12">第 3 层</text>
+  <text x="258" y="102" class="n12">F(1)</text>
+  <path class="w-thin" d="M252 114 H248 M252 156 H248 M252 114 V156"/>
+  <text x="258" y="128" class="n12">第 2 层</text>
+  <text x="258" y="146" class="n12">F(2)</text>
+  <path class="w-thin" d="M252 158 H248 M252 200 H248 M252 158 V200"/>
+  <text x="258" y="172" class="n12">第 1 层</text>
+  <text x="258" y="190" class="n12">F(3)</text>
+
+  <text x="42" y="238" class="tiny">上方地址小；x30000024 是跟踪图中的初始 R29 位置</text>
+
+  <!-- right panel -->
+  <rect class="panel" x="368" y="40" width="324" height="206"/>
+  <text x="382" y="60" class="field">(2) 返回 main 后（执行 1F 行后）</text>
+
+  <text x="458" y="83" text-anchor="end" class="c11">x3000000C</text>
+  <text x="458" y="105" text-anchor="end" class="c11">x30000010</text>
+  <text x="458" y="127" text-anchor="end" class="c11">x30000014</text>
+  <text x="458" y="149" text-anchor="end" class="c11">x30000018</text>
+  <text x="458" y="171" text-anchor="end" class="c11">x3000001C</text>
+  <text x="458" y="193" text-anchor="end" class="c11">x30000020</text>
+  <text x="458" y="215" text-anchor="end" class="c11">x30000024</text>
+
+  <rect class="cell" x="468" y="68" width="100" height="22"/>
+  <rect class="cell" x="468" y="90" width="100" height="22"/>
+  <rect class="cell" x="468" y="112" width="100" height="22"/>
+  <rect class="cell" x="468" y="134" width="100" height="22"/>
+  <rect class="cell" x="468" y="156" width="100" height="22"/>
+  <rect class="cell" x="468" y="178" width="100" height="22"/>
+  <rect class="cell" x="468" y="200" width="100" height="22"/>
+
+  <text x="518" y="83" text-anchor="middle" class="code res">x40000034</text>
+  <text x="518" y="105" text-anchor="middle" class="code res">1</text>
+  <text x="518" y="127" text-anchor="middle" class="code res">x40000034</text>
+  <text x="518" y="149" text-anchor="middle" class="code res">2</text>
+  <text x="518" y="171" text-anchor="middle" class="code res">x40000010</text>
+  <text x="518" y="193" text-anchor="middle" class="code res">3</text>
+  <text x="518" y="215" text-anchor="middle" class="note">……</text>
+
+  <text x="398" y="222" text-anchor="end" class="c13 hl">R29</text>
+  <path class="w" d="M402 218 H462"/>
+  <path class="w" d="M461 214 L468 218 L461 222"/>
+
+  <text x="576" y="86" class="c11" style="fill:#26231f;font-size:12px">R1 = 3</text>
+  <text x="576" y="106" class="c11" style="fill:#26231f;font-size:12px">R2 = 6</text>
+  <text x="576" y="126" class="c11" style="fill:#26231f;font-size:12px">R29 = x30000024</text>
+  <text x="576" y="146" class="c11" style="fill:#26231f;font-size:12px">R31 = x40000010</text>
+  <text x="576" y="176" class="tiny">旧值仍在栈里</text>
+  <text x="576" y="192" class="tiny">（灰色，未被清零）</text>
+
+  <!-- notes -->
+  <path class="w-thin" d="M28 262 H692"/>
+  <text x="28" y="280" class="note">● 每层进入 FACTORIAL 把 r1、r31 各压一个字（每层 8 字节）：先 subi r29,#4 压 r1，再 subi r29,#4 压 r31。</text>
+  <text x="28" y="300" class="note">● 从栈顶往下读：第 3 层的 r31、r1，第 2 层的 r31、r1，第 1 层的 r31、r1（同层里先压的 r1 地址较高）。</text>
+  <text x="28" y="320" class="note">● 返回时每层 lw r31,0(r29) / addi r29,#4 / lw r1,0(r29) / addi r29,#4，按相反顺序弹出，r2 逐层带回结果。</text>
+  <text x="28" y="340" class="note">● 全部返回后 R1=3、R2=6、R31=x40000010、R29=x30000024；存储器里的旧值没有被清零（灰色）。</text>
+</svg>

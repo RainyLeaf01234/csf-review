@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="700" height="500" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" role="img" aria-labelledby="title desc">
   <title id="title">图 7.29 有缺陷的晶体管级电路（重绘示意）</title>
   <desc id="desc">上拉网络：PMOS A 与 PMOS B 并联；下拉网络：NMOS A 与 NMOS B 也并联，两者不互补。A=0、B=1 时 PMOS A 与 NMOS B 同时导通；A=1、B=0 时 PMOS B 与 NMOS A 同时导通；这两种输入下电源经输出直通地，输出电平不确定并产生短路电流。</desc>
-  <rect width="700" height="500" fill="#ffffff"/>
+  <rect width="700" height="520" fill="#ffffff"/>
   <style>
     .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
@@ -87,8 +87,9 @@
 
   <!-- Captions -->
   <path class="w-thin" d="M32 402 H668"/>
-  <text x="32" y="422" class="note">● = 连接点；交叉无 ● 不相连。按教材图 7.29 重绘：上拉 PMOS 并联、下拉 NMOS 也并联，不是互补对偶网络。</text>
-  <text x="32" y="442" class="note">00：两 PMOS 通、两 NMOS 断 → 输出 1；11：两 PMOS 断、两 NMOS 通 → 输出 0，这两行正常。</text>
-  <text x="32" y="462" class="note">01：A 的 PMOS 与 B 的 NMOS 同时导通；10：B 的 PMOS 与 A 的 NMOS 同时导通 → VDD 经输出直通 GND。</text>
-  <text x="32" y="482" class="note">修改：下拉 NMOS 改串联 → 与非门；或上拉 PMOS 改串联 → 或非门，让上下网络互补。</text>
+  <text x="32" y="422" class="note">● = 连接点；交叉无 ● 不相连。按教材图 7.29 重绘：上拉 PMOS 并联、下拉 NMOS 也并联，</text>
+  <text x="32" y="442" class="note">不是互补对偶网络。00：两 PMOS 通、两 NMOS 断 → 输出 1；</text>
+  <text x="32" y="462" class="note">11：两 PMOS 断、两 NMOS 通 → 输出 0，这两行正常。</text>
+  <text x="32" y="482" class="note">01：A 的 PMOS 与 B 的 NMOS 同时导通；10：B 的 PMOS 与 A 的 NMOS 同时导通 → VDD 经输出直通 GND。</text>
+  <text x="32" y="502" class="note">修改：下拉 NMOS 改串联 → 与非门；或上拉 PMOS 改串联 → 或非门，让上下网络互补。</text>
 </svg>

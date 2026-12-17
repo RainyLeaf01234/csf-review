@@ -41,12 +41,12 @@
 
   <!-- Product term lines -->
   <path class="w" d="M70 186 H410"/>
-  <text x="70" y="178" class="note">P1 = A'·B</text>
+  <text x="94" y="178" text-anchor="end" class="note">P1 = A'·B</text>
   <circle cx="180" cy="186" r="4.5" class="dot"/>
   <circle cx="310" cy="186" r="4.5" class="dot"/>
 
   <path class="w" d="M70 246 H410"/>
-  <text x="70" y="238" class="note">P2 = A·B'</text>
+  <text x="94" y="238" text-anchor="end" class="note">P2 = A·B'</text>
   <circle cx="100" cy="246" r="4.5" class="dot"/>
   <circle cx="230" cy="246" r="4.5" class="dot"/>
 

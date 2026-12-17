@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="title desc">
+  <title id="title">存储器组织：代码、全局数据、堆与运行时栈的位置</title>
+  <desc id="desc">一条从 x0000 0000 到 xFFFF FFFF 的竖直存储器示意条，自上而下依次为系统空间、代码区、全局数据区、堆、运行时栈、系统空间。堆内有向下（高地址）的箭头，运行时栈内有向上（低地址）的箭头。右侧标注 PC 指向代码区、R28 指向全局数据区、R29 为栈指针、R30 为帧指针，以及堆用于动态分配存储单元。</desc>
+  <rect width="720" height="372" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.4}
+    .soft{fill:#f1eee9;stroke:#26231f;stroke-width:1.4}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .n12{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .c11{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11px;fill:#26231f}
+    .hl{fill:#b4462a}
+  </style>
+
+  <text x="28" y="22" class="lbl">存储器组织：代码区、全局数据区、堆与运行时栈</text>
+
+  <!-- memory bar -->
+  <rect class="soft" x="170" y="46" width="180" height="46"/>
+  <rect class="box" x="170" y="92" width="180" height="28"/>
+  <rect class="box" x="170" y="120" width="180" height="28"/>
+  <rect class="box" x="170" y="148" width="180" height="52"/>
+  <rect class="box" x="170" y="200" width="180" height="78"/>
+  <rect class="soft" x="170" y="278" width="180" height="22"/>
+
+  <text x="260" y="74" text-anchor="middle" class="field">系统空间</text>
+  <text x="260" y="111" text-anchor="middle" class="field">代码区</text>
+  <text x="260" y="139" text-anchor="middle" class="field">全局数据区</text>
+  <text x="244" y="170" text-anchor="middle" class="field">堆</text>
+  <text x="244" y="188" text-anchor="middle" class="tiny">动态分配</text>
+  <text x="240" y="243" text-anchor="middle" class="field">运行时栈</text>
+  <text x="260" y="293" text-anchor="middle" class="field">系统空间</text>
+
+  <path class="w" d="M322 154 V192"/>
+  <path class="w" d="M317 190 L322 198 L327 190"/>
+  <path class="w" d="M322 272 V212"/>
+  <path class="w" d="M317 214 L322 206 L327 214"/>
+
+  <text x="170" y="42" class="c11">x0000 0000</text>
+  <text x="170" y="316" class="c11">xFFFF FFFF</text>
+
+  <!-- address axis -->
+  <path class="w" d="M130 290 V60"/>
+  <path class="w" d="M125 62 L130 54 L135 62"/>
+  <text x="120" y="62" text-anchor="end" class="note">低地址</text>
+  <text x="120" y="290" text-anchor="end" class="note">高地址</text>
+
+  <!-- right annotations -->
+  <text x="366" y="62" class="n12">TRAP 例程、向量表、I/O 寄存器、</text>
+  <text x="366" y="80" class="n12">中断服务例程、引导程序代码</text>
+  <text x="366" y="111" class="note">PC：取指时指向代码区</text>
+  <text x="366" y="139" class="note">R28：全局指针，指向全局数据区</text>
+  <text x="366" y="179" class="note">向高地址（图下方）增长；动态分配存储单元</text>
+  <text x="366" y="224" class="note">向低地址（图上方）增长</text>
+  <text x="366" y="244" class="note">R29：栈指针，指向栈顶</text>
+  <text x="366" y="264" class="note">R30：帧指针，活动记录的基址</text>
+  <text x="366" y="293" class="n12">操作系统保留</text>
+
+  <!-- notes -->
+  <path class="w-thin" d="M28 326 H692"/>
+  <text x="28" y="344" class="note">● 地址自上而下增大（x0000 0000 → xFFFF FFFF）：堆向高地址增长，运行时栈向低地址增长。</text>
+  <text x="28" y="362" class="note">● R28 指向全局数据区，R29 为栈指针、R30 为帧指针；系统空间留给操作系统。</text>
+</svg>

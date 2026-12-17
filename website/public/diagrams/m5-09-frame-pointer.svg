@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">寄存器放不下的局部变量进运行时栈：R30 作基址，按字节偏移取 x9</title>
+  <desc id="desc">左框为通用寄存器 R16—R23，依次存放局部变量 x1—x8。右列为运行时栈的一段（上方地址小），自上而下为 x10、x9 和省略号。R29 指向栈顶 x10，R30 指向省略号中的某一行；从 x9 这一行到 R30 所指行之间的字节偏移标为 -40 字节。右侧说明：假设 x9 距 R30 的字项偏移为 -10，其间都是整型值，每项 4 字节，所以字节偏移为 -10×4=-40，于是用 lw r8, -40(r30) 取出 x9。</desc>
+  <rect width="720" height="360" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.4}
+    .cell{fill:#fff;stroke:#26231f;stroke-width:1.4}
+    .cell-hl{fill:#fbf1ec;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .n12{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
+    .code{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:12px;fill:#26231f}
+    .c11{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11px;fill:#26231f}
+    .c13{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:13px;fill:#26231f}
+    .hl{fill:#b4462a}
+  </style>
+
+  <text x="28" y="24" class="lbl">局部变量放不下时进运行时栈：R30 作基址，按字节偏移取 x9</text>
+
+  <!-- register block -->
+  <text x="28" y="60" class="field">通用寄存器 R16—R23 存 x1—x8</text>
+  <rect class="box" x="28" y="72" width="160" height="192"/>
+  <path class="w-thin" d="M100 72 V264"/>
+  <text x="42" y="88" class="code">R16</text><text x="172" y="88" text-anchor="end" class="code">x1</text>
+  <text x="42" y="112" class="code">R17</text><text x="172" y="112" text-anchor="end" class="code">x2</text>
+  <text x="42" y="136" class="code">R18</text><text x="172" y="136" text-anchor="end" class="code">x3</text>
+  <text x="42" y="160" class="code">R19</text><text x="172" y="160" text-anchor="end" class="code">x4</text>
+  <text x="42" y="184" class="code">R20</text><text x="172" y="184" text-anchor="end" class="code">x5</text>
+  <text x="42" y="208" class="code">R21</text><text x="172" y="208" text-anchor="end" class="code">x6</text>
+  <text x="42" y="232" class="code">R22</text><text x="172" y="232" text-anchor="end" class="code">x7</text>
+  <text x="42" y="256" class="code">R23</text><text x="172" y="256" text-anchor="end" class="code">x8</text>
+
+  <!-- stack column -->
+  <text x="310" y="43" class="c11">x0000 0000</text>
+  <text x="310" y="274" class="c11">xFFFF FFFF</text>
+  <rect class="cell-hl" x="310" y="50" width="160" height="26"/>
+  <rect class="cell" x="310" y="76" width="160" height="26"/>
+  <rect class="cell" x="310" y="102" width="160" height="26"/>
+  <rect class="cell" x="310" y="128" width="160" height="26"/>
+  <rect class="cell" x="310" y="154" width="160" height="26"/>
+  <rect class="cell" x="310" y="180" width="160" height="26"/>
+  <rect class="cell" x="310" y="206" width="160" height="26"/>
+  <rect class="cell" x="310" y="232" width="160" height="26"/>
+  <text x="390" y="67" text-anchor="middle" class="code hl">x10</text>
+  <text x="390" y="93" text-anchor="middle" class="code">x9</text>
+  <text x="390" y="119" text-anchor="middle" class="note">……</text>
+  <text x="390" y="145" text-anchor="middle" class="note">……</text>
+  <text x="390" y="171" text-anchor="middle" class="note">……</text>
+  <text x="390" y="197" text-anchor="middle" class="note">……</text>
+  <text x="390" y="223" text-anchor="middle" class="note">……</text>
+  <text x="390" y="249" text-anchor="middle" class="note">……</text>
+
+  <!-- pointers -->
+  <text x="286" y="52" text-anchor="end" class="tiny hl">栈指针</text>
+  <text x="286" y="67" text-anchor="end" class="c13 hl">R29</text>
+  <path class="w" d="M291 63 H304"/>
+  <path class="w" d="M302 58.5 L310 63 L302 67.5"/>
+  <text x="286" y="156" text-anchor="end" class="tiny hl">帧指针（基址）</text>
+  <text x="286" y="171" text-anchor="end" class="c13 hl">R30</text>
+  <path class="w" d="M291 167 H304"/>
+  <path class="w" d="M302 162.5 L310 167 L302 171.5"/>
+
+  <!-- offset bracket -->
+  <path class="w-thin" d="M484 89 H480 M484 89 V167 M484 167 H480"/>
+  <text x="489" y="106" class="tiny hl">字项 -10</text>
+  <text x="489" y="122" class="tiny hl">= -40 字节</text>
+
+  <!-- right annotations -->
+  <text x="552" y="72" class="n12">R29：栈指针，指向栈顶</text>
+  <text x="552" y="92" class="n12">R30：帧指针，作基址，</text>
+  <text x="552" y="110" class="n12">便于访问栈中的变量</text>
+  <text x="552" y="140" class="n12">假设 x9 距 R30 的偏移</text>
+  <text x="552" y="158" class="n12">为 -10（字项），其间</text>
+  <text x="552" y="176" class="n12">都是整型值</text>
+  <text x="552" y="200" class="n12">字节偏移 = -10 × 4</text>
+  <text x="552" y="218" class="n12">= -40 字节</text>
+  <text x="552" y="242" class="code">lw r8, -40(r30)</text>
+  <text x="552" y="260" class="tiny">; R8 ← x9</text>
+
+  <!-- notes -->
+  <path class="w-thin" d="M28 282 H692"/>
+  <text x="28" y="300" class="note">● 10 个局部变量：x1—x8 依次放 R16—R23，剩下的 x9、x10 依次压栈（x10 在栈顶，R29 指向它）。</text>
+  <text x="28" y="320" class="note">● R30 是本次调用的基址；偏移按“字项 × 4 = 字节”换算，负号表示向低地址取数（图中往上）。</text>
+  <text x="28" y="340" class="note">● “……”省略了中间的字项；R30 与 x9 之间都是整型值，-10 个字项即 -40 字节。</text>
+</svg>
