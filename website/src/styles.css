@@ -548,6 +548,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   box-shadow: none;
 }
 .markdown-body pre[data-language="text"]::before { content: none; }
+.light-code .markdown-body pre {
+  border: 1px solid var(--line);
+  background: var(--paper-sunken);
+  color: var(--ink);
+  box-shadow: none;
+}
+.light-code .markdown-body pre[data-language]::before {
+  border-bottom: 1px solid var(--line);
+  background: rgba(120, 100, 70, .06);
+  color: var(--muted);
+}
 .markdown-body img { display: block; max-width: 100%; height: auto; margin: 28px auto; border-radius: var(--radius-sm); }
 .exercise-page .markdown-body img {
   max-width: min(100%, 640px);

@@ -20,9 +20,10 @@ export function ExercisePage({ data }: { data: CourseData }) {
   const points = exercise.knowledgePointIds
     .map((pointId) => data.knowledgePoints.find((item) => item.id === pointId))
     .filter((item) => item !== undefined);
+  const lightCode = points.some((item) => /^M[4-6]-/.test(item.id));
 
   return (
-    <article className="exercise-page">
+    <article className={lightCode ? 'exercise-page light-code' : 'exercise-page'}>
       <nav className="breadcrumbs" aria-label="面包屑">
         <Link to="/map">知识地图</Link><span aria-hidden="true"> / </span><span>教材习题</span><span aria-hidden="true"> / </span><span>第 {exercise.number} 题</span>
       </nav>

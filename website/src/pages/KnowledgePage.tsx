@@ -24,9 +24,10 @@ export function KnowledgePage({ data }: { data: CourseData }) {
   const index = data.knowledgePoints.findIndex((item) => item.id === point.id);
   const previous = index > 0 ? data.knowledgePoints[index - 1] : undefined;
   const next = index >= 0 && index < data.knowledgePoints.length - 1 ? data.knowledgePoints[index + 1] : undefined;
+  const lightCode = /^M[4-6]-/.test(point.id);
 
   return (
-    <article className="knowledge-page">
+    <article className={lightCode ? 'knowledge-page light-code' : 'knowledge-page'}>
       <nav className="breadcrumbs" aria-label="面包屑">
         <Link to="/map">知识地图</Link><span aria-hidden="true"> / </span>{module && <Link to={`/module/${module.id}`}>{module.title}</Link>}<span aria-hidden="true"> / </span><span>{point.title}</span>
       </nav>

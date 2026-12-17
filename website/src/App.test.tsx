@@ -289,4 +289,23 @@ describe('复习网站核心链路', () => {
     expect(screen.getByRole('heading', { name: '没有这道习题' })).toBeInTheDocument();
     expect(missingPage.container.querySelector('.not-found')).toBeInTheDocument();
   });
+
+  it('M4及以后的知识点页、例题与习题页使用浅色代码块，更早页面保持原样', () => {
+    for (const pointId of ['M4-02', 'M5-04', 'M6-04']) {
+      const { container, unmount } = renderAt(`/knowledge/${pointId}`);
+      expect(container.querySelector('article.knowledge-page'), pointId).toHaveClass('light-code');
+      unmount();
+    }
+    const earlyPoint = renderAt('/knowledge/M2-04');
+    expect(earlyPoint.container.querySelector('article.knowledge-page')).not.toHaveClass('light-code');
+    earlyPoint.unmount();
+
+    const lateExercise = renderAt('/exercise/EX-11-01');
+    expect(lateExercise.container.querySelector('article.exercise-page')).toHaveClass('light-code');
+    lateExercise.unmount();
+
+    const earlyExercise = renderAt('/exercise/EX-07-17');
+    expect(earlyExercise.container.querySelector('article.exercise-page')).not.toHaveClass('light-code');
+    earlyExercise.unmount();
+  });
 });
