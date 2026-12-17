@@ -1,57 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="title desc">
   <title id="title">十进制数 −45.8125 编码为 IEEE 754 单精度的位段填充</title>
-  <desc id="desc">−45.8125 = −1.011011101 × 2^5。符号位 s = 1；实际指数 E = 5，指数字段 e = 5 + 127 = 132 = 10000100；分数字段取小数点后的 011011101，右侧补 14 个 0 凑满 23 位得 01101110100000000000000。拼成 32 位：1 10000100 01101110100000000000000。</desc>
+  <desc id="desc">−45.8125 = −1.011011101 × 2^5。符号位 s = 1；实际指数 E = 5，指数字段 e = 5 + 127 = 132 = 10000100；分数字段取小数点后的 011011101，右侧补 14 个 0 凑满 23 位得 01101110100000000000000。拼成 32 位：1 10000100 01101110100000000000000，按 4 位分组为 1100 0010 0011 0111 0100 0000 0000 0000，即十六进制 xC2374000。</desc>
   <rect width="720" height="380" fill="#ffffff"/>
   <style>
-    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
     .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
     .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
-    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
     .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
-    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:13px;fill:#26231f}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:13px;fill:#746d63}
     .mono-big{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:14px;fill:#26231f}
   </style>
 
-  <text x="40" y="40" class="lbl">−45.8125 = −(101101.1101)₂ = −1.011011101 × 2^5</text>
+  <text x="40" y="40" class="lbl">−45.8125 = −(101101.1101)₂ = −1.011011101 × 2<tspan dy="-6" font-size="11">5</tspan></text>
 
   <!-- Step cards -->
   <rect x="28" y="58" width="190" height="80" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
   <text x="42" y="80" class="small">① 符号位 s：负数为 1</text>
-  <text x="42" y="104" class="note">s</text>
-  <text x="62" y="106" class="mono-big">1</text>
+  <text x="42" y="106" class="mono-big">s = 1</text>
   <text x="42" y="126" class="tiny">占 1 位（bit 31）</text>
 
   <rect x="232" y="58" width="240" height="80" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
   <text x="246" y="80" class="small">② 指数字段 e = E + 127</text>
-  <text x="246" y="104" class="small">E = 5 → e = 5 + 127 = 132</text>
+  <text x="246" y="102" class="small">E = 5 → e = 5 + 127 = 132</text>
   <text x="246" y="126" class="mono-big">132 = 10000100</text>
 
   <rect x="486" y="58" width="206" height="80" fill="#fff" stroke="#26231f" stroke-width="1.4"/>
   <text x="500" y="80" class="small">③ 分数字段 fraction</text>
-  <text x="500" y="104" class="small">小数点后取 011011101</text>
-  <text x="500" y="126" class="small">右补 14 个 0 → 23 位</text>
+  <text x="500" y="102" class="small">小数点后取 011011101</text>
+  <text x="500" y="125" class="small">右补 14 个 0 → 23 位</text>
 
   <!-- Final 32-bit bar -->
-  <text x="40" y="168" class="lbl">按 s | exponent | fraction 拼成 32 位</text>
-  <text x="680" y="168" text-anchor="end" class="note">1 + 8 + 23 = 32 位</text>
+  <text x="40" y="166" class="lbl">按 s | exponent | fraction 拼成 32 位</text>
+  <text x="680" y="166" text-anchor="end" class="note">1 + 8 + 23 = 32 位</text>
 
-  <rect x="40" y="178" width="20" height="48" fill="#f4e3d8" stroke="#b4462a" stroke-width="1.6"/>
-  <text x="50" y="208" text-anchor="middle" class="mono-big">1</text>
-  <rect x="60" y="178" width="160" height="48" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
-  <text x="140" y="208" text-anchor="middle" class="mono-big">10000100</text>
-  <rect x="220" y="178" width="460" height="48" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
-  <text x="450" y="208" text-anchor="middle" class="mono-big">01101110100000000000000</text>
+  <rect x="40" y="176" width="20" height="48" fill="#f4e3d8" stroke="#b4462a" stroke-width="1.6"/>
+  <text x="50" y="206" text-anchor="middle" class="mono-big">1</text>
+  <rect x="60" y="176" width="160" height="48" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="140" y="206" text-anchor="middle" class="mono-big">10000100</text>
+  <rect x="220" y="176" width="460" height="48" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="450" y="206" text-anchor="middle" class="mono-big">01101110100000000000000</text>
 
-  <text x="50" y="244" text-anchor="middle" class="tiny">符号位 s</text>
-  <text x="140" y="244" text-anchor="middle" class="tiny">e = 132 → E = 5</text>
-  <text x="450" y="244" text-anchor="middle" class="tiny">fraction = 011011101 后补 14 个 0（隐藏的 1 不写入）</text>
+  <text x="40" y="244" class="tiny">s：符号位</text>
+  <text x="110" y="244" class="tiny">e = 132 → E = 5</text>
+  <text x="232" y="244" class="tiny">fraction = 011011101 后补 14 个 0（隐藏的 1 不写入）</text>
 
-  <text x="450" y="264" text-anchor="middle" class="mono" fill="#746d63">按 4 位分组：0110 1110 1000 0000 0000 000</text>
+  <text x="40" y="268" class="mono">整字按 4 位分组：1100 0010 0011 0111 0100 0000 0000 0000 = xC2374000</text>
 
   <!-- Notes -->
-  <path class="w-thin" d="M28 284 H692"/>
-  <text x="28" y="306" class="note">● 编码顺序：转二进制 → 规格化成 1.f × 2^E → 算符号位 → 算 e = E + 127 → 取小数点后右补 0 → 拼接。</text>
-  <text x="28" y="328" class="note">● 核对：e = 132 落在 1—254，属规格化数；解码 E = 132 − 127 = 5，值 = −1.011011101 × 2^5 = −45.8125。</text>
-  <text x="28" y="350" class="note">● 常见错误：把 E = 5 当成指数字段直接填入；把隐藏的整数位 1 写进 fraction；补 0 补在左侧而不是右侧。</text>
+  <path class="w-thin" d="M28 288 H692"/>
+  <text x="28" y="310" class="note">● 编码顺序：转二进制 → 规格化成 1.f × 2<tspan dy="-5" font-size="10">E</tspan><tspan dy="5"> → 算符号位 → 算 e = E + 127 → 取小数点后右补 0 → 拼接。</tspan></text>
+  <text x="28" y="332" class="note">● 核对：e = 132 落在 1—254，属规格化数；解码 E = 132 − 127 = 5，值 = −1.011011101 × 2<tspan dy="-5" font-size="10">5</tspan><tspan dy="5"> = −45.8125。</tspan></text>
+  <text x="28" y="354" class="note">● 常见错误：把 E = 5 当成指数字段直接填入；把隐藏的整数位 1 写进 fraction；补 0 补在左侧而不是右侧。</text>
 </svg>

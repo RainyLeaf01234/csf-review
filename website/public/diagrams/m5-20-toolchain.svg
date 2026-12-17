@@ -10,36 +10,36 @@
     .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
     .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
     .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
-    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
   </style>
 
   <text x="28" y="30" class="lbl">DLX 工具链：一条龙入口与 MultiLinker 流程</text>
 
   <!-- Single-file chain -->
-  <rect class="box" x="28" y="48" width="152" height="70"/>
-  <text x="104" y="76" text-anchor="middle" class="field">.dlx 源文件</text>
-  <text x="104" y="96" text-anchor="middle" class="tiny">汇编源程序</text>
+  <rect class="box" x="28" y="48" width="132" height="70"/>
+  <text x="94" y="78" text-anchor="middle" class="field">.dlx 源文件</text>
+  <text x="94" y="100" text-anchor="middle" class="tiny">汇编源程序</text>
 
-  <path class="w" d="M182 83 H208 M202 78 L210 83 L202 88"/>
-  <text x="196" y="74" text-anchor="middle" class="tiny">汇编</text>
+  <path class="w" d="M164 83 H204 M198 78 L206 83 L198 88"/>
+  <text x="186" y="71" text-anchor="middle" class="tiny">汇编</text>
 
-  <rect class="box" x="214" y="48" width="152" height="70"/>
-  <text x="290" y="76" text-anchor="middle" class="field">.link 目标文件</text>
-  <text x="290" y="96" text-anchor="middle" class="tiny">汇编后的目标模块</text>
+  <rect class="box" x="212" y="48" width="140" height="70"/>
+  <text x="282" y="78" text-anchor="middle" class="field">.link 目标文件</text>
+  <text x="282" y="100" text-anchor="middle" class="tiny">汇编后的目标模块</text>
 
-  <path class="w" d="M368 83 H394 M388 78 L396 83 L388 88"/>
-  <text x="382" y="74" text-anchor="middle" class="tiny">链接</text>
+  <path class="w" d="M356 83 H396 M390 78 L398 83 L390 88"/>
+  <text x="378" y="71" text-anchor="middle" class="tiny">链接</text>
 
-  <rect class="box" x="400" y="48" width="152" height="70"/>
-  <text x="476" y="76" text-anchor="middle" class="field">.bin 可执行文件</text>
-  <text x="476" y="96" text-anchor="middle" class="tiny">链接后的可执行映像</text>
+  <rect class="box" x="404" y="48" width="144" height="70"/>
+  <text x="476" y="78" text-anchor="middle" class="field">.bin 可执行文件</text>
+  <text x="476" y="100" text-anchor="middle" class="tiny">链接后的可执行映像</text>
 
-  <path class="w" d="M554 83 H580 M574 78 L582 83 L574 88"/>
-  <text x="566" y="74" text-anchor="middle" class="tiny">启动</text>
+  <path class="w" d="M552 83 H592 M586 78 L594 83 L586 88"/>
+  <text x="574" y="71" text-anchor="middle" class="tiny">启动</text>
 
-  <rect class="box-hl" x="586" y="48" width="106" height="70"/>
-  <text x="639" y="76" text-anchor="middle" class="field">模拟器</text>
-  <text x="639" y="96" text-anchor="middle" class="tiny">运行与调试</text>
+  <rect class="box-hl" x="600" y="48" width="92" height="70"/>
+  <text x="646" y="78" text-anchor="middle" class="field">模拟器</text>
+  <text x="646" y="100" text-anchor="middle" class="tiny">运行与调试</text>
 
   <text x="28" y="142" class="note">● Assemble, Link and Run 按顺序完成 汇编 → 链接 → 启动模拟器。</text>
   <text x="28" y="164" class="note">● 单独启动 Simulate.exe 不会自动装入程序：要用 File → Load Program 选择 .bin 加载后才能运行。</text>
@@ -50,22 +50,22 @@
   <text x="28" y="208" class="lbl">多文件：MultiLinker 的 Build 与 Run</text>
 
   <rect class="box" x="28" y="224" width="200" height="72"/>
-  <text x="40" y="247" class="field">① Add 添加文件</text>
-  <text x="40" y="266" class="tiny">选 .dlx 源文件（不是 .link）</text>
+  <text x="40" y="246" class="field">① Add 添加文件</text>
+  <text x="40" y="265" class="tiny">选 .dlx 源文件（不是 .link）</text>
   <text x="40" y="284" class="tiny">设输出 Path 与 bin 名 Name</text>
 
   <path class="w" d="M230 260 H244 M240 255 L248 260 L240 265"/>
 
   <rect class="box" x="252" y="224" width="180" height="72"/>
-  <text x="264" y="247" class="field">② Build</text>
-  <text x="264" y="266" class="tiny">汇编 + 链接，生成 .bin</text>
+  <text x="264" y="246" class="field">② Build</text>
+  <text x="264" y="265" class="tiny">汇编 + 链接，生成 .bin</text>
   <text x="264" y="284" class="tiny">改过源程序要重新 Build</text>
 
   <path class="w" d="M434 260 H448 M444 255 L452 260 L444 265"/>
 
   <rect class="box" x="456" y="224" width="236" height="72"/>
-  <text x="468" y="247" class="field">③ Run 并查看结果</text>
-  <text x="468" y="266" class="tiny">启动模拟器并加载生成的 .bin</text>
+  <text x="468" y="246" class="field">③ Run 并查看结果</text>
+  <text x="468" y="265" class="tiny">启动模拟器并加载生成的 .bin</text>
   <text x="468" y="284" class="tiny">查看寄存器、存储器与输出</text>
 
   <!-- Notes -->

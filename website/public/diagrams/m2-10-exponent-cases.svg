@@ -9,7 +9,7 @@
     .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
     .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
     .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
-    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
   </style>
 
   <!-- Root -->
@@ -30,7 +30,7 @@
   <rect x="26" y="132" width="214" height="168" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
   <text x="133" y="158" text-anchor="middle" class="lbl">规格化数</text>
   <path class="w-thin" d="M42 166 H224"/>
-  <text x="40" y="190" class="small">值 = (−1)^s × 1.f × 2^(e − 127)</text>
+  <text x="40" y="190" class="small">值 = (−1)<tspan dy="-5" font-size="9">s</tspan><tspan dy="5"> × 1.f × 2</tspan><tspan dy="-5" font-size="9">e − 127</tspan></text>
   <text x="40" y="214" class="small">· 实际指数 E = e − 127</text>
   <text x="40" y="236" class="small">  （范围 −126 ～ 127）</text>
   <text x="40" y="260" class="small">· 隐藏位 = 1，有效数字 1.f</text>
@@ -40,7 +40,7 @@
   <rect x="253" y="132" width="214" height="168" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
   <text x="360" y="158" text-anchor="middle" class="lbl">非规格化数 / 零</text>
   <path class="w-thin" d="M269 166 H451"/>
-  <text x="267" y="190" class="small">值 = (−1)^s × 0.f × 2^−126</text>
+  <text x="267" y="190" class="small">值 = (−1)<tspan dy="-5" font-size="9">s</tspan><tspan dy="5"> × 0.f × 2</tspan><tspan dy="-5" font-size="9">−126</tspan></text>
   <text x="267" y="214" class="small">· 隐藏位 = 0</text>
   <text x="267" y="236" class="small">· 指数固定为 −126</text>
   <text x="267" y="260" class="small">· f = 0 时得 ±0</text>
@@ -60,6 +60,6 @@
   <path class="w-thin" d="M28 316 H692"/>
   <text x="28" y="338" class="note">● 顺序：先切出 1 / 8 / 23 位字段 → 先判 exponent 是 0、1—254 还是 255 → 再套对应公式。</text>
   <text x="28" y="360" class="note">● 指数全 0 时不要套规格化公式：E 固定 −126，隐藏位 0；−127 不是规格化单精度的实际指数。</text>
-  <text x="28" y="382" class="note">● 双精度平行规则：规格化 1—2046、偏置 1023、非规格化固定 2^−1022，e = 2047 为无穷／NaN。</text>
+  <text x="28" y="382" class="note">● 双精度平行规则：规格化 1—2046、偏置 1023、非规格化固定 2<tspan dy="-5" font-size="10">−1022</tspan><tspan dy="5">，e = 2047 为无穷／NaN。</tspan></text>
   <text x="28" y="404" class="note">● 本图只画单精度分支；双精度只需把上图中的 127、255、−126 分别换成 1023、2047、−1022。</text>
 </svg>

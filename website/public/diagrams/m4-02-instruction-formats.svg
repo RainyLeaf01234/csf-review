@@ -11,7 +11,7 @@
     .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
     .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
     .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
-    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#746d63}
   </style>
 
   <text x="64" y="46" class="tiny">高位 bit 31</text>
@@ -44,7 +44,7 @@
   <text x="16" y="188" class="lbl">R 型</text>
   <rect class="box" x="64" y="156" width="120" height="54"/>
   <text x="124" y="179" text-anchor="middle" class="field">opcode</text>
-  <text x="124" y="197" text-anchor="middle" class="tiny">[31:26] · 固定 000000</text>
+  <text x="124" y="197" text-anchor="middle" class="tiny">固定 000000</text>
   <rect class="box" x="184" y="156" width="100" height="54"/>
   <text x="234" y="179" text-anchor="middle" class="field">SR1</text>
   <text x="234" y="197" text-anchor="middle" class="tiny">[25:21] · 5 位</text>
