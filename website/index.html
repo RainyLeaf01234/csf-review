@@ -5,6 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="《计算系统基础》期末复习知识地图与课程笔记" />
     <title>计算系统基础 · 期末复习</title>
+    <script>
+      if (!Object.hasOwn) {
+        Object.hasOwn = function (object, key) { return Object.prototype.hasOwnProperty.call(object, key); };
+      }
+      (function () {
+        var note = null;
+        var ticks = 0;
+        var timer = setInterval(function () {
+          var root = document.getElementById('root');
+          if (root && root.firstElementChild) {
+            if (note) note.parentNode.removeChild(note);
+            clearInterval(timer);
+            return;
+          }
+          ticks += 1;
+          if (ticks === 20 && !note) {
+            note = document.createElement('p');
+            note.className = 'load-message';
+            note.textContent = '页面资源没有加载完成。请下拉刷新，或换用系统浏览器打开。';
+            document.body.appendChild(note);
+          }
+          if (ticks >= 60) clearInterval(timer);
+        }, 1000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

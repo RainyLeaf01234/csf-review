@@ -42,6 +42,12 @@ describe('MarkdownRenderer', () => {
     expect(screen.getByRole('img', { name: '字段结构' })).toHaveAttribute('src', '/images/float.png');
   });
 
+  it('裸链接仍自动转成链接', () => {
+    render(<MarkdownRenderer content="参考资料见 https://example.com/docs 页面。" />);
+
+    expect(screen.getByRole('link', { name: 'https://example.com/docs' })).toHaveAttribute('href', 'https://example.com/docs');
+  });
+
   it('将 diagram 围栏块渲染为带自绘标注的电路图', () => {
     const content = [
       '```diagram',
