@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">ADDI 与 ADD 两条指令的 32 位字段填充对照</title>
+  <desc id="desc">ADDI R1,R4,#14 属于 I 型：opcode 000001、SR1 00100（R4）、DR 00001（R1）、Imm16 0000000000001110（14）；R4=6 时结果 R1=20。ADD R1,R4,R2 属于 R 型：opcode 000000、SR1 00100（R4）、SR2 00010（R2）、DR 00001（R1）、未用 00000、function 000001（ADD）；R4=6、R2=3 时结果 R1=9。I 型的 DR 在 [20:16]，R 型的 DR 在 [15:11]，R 型 [20:16] 是 SR2。</desc>
+  <rect width="720" height="320" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:14px;fill:#26231f}
+  </style>
+
+  <!-- ADDI -->
+  <text x="64" y="34" class="lbl">I 型：ADDI R1,R4,#14</text>
+  <text x="704" y="34" text-anchor="end" class="note">R4 = 6 → R1 ← 6 + 14 = 20</text>
+  <rect class="box" x="64" y="44" width="120" height="50"/>
+  <text x="124" y="66" text-anchor="middle" class="mono">000001</text>
+  <text x="124" y="84" text-anchor="middle" class="tiny">opcode = ADDI</text>
+  <rect class="box" x="184" y="44" width="100" height="50"/>
+  <text x="234" y="66" text-anchor="middle" class="mono">00100</text>
+  <text x="234" y="84" text-anchor="middle" class="tiny">SR1 = R4</text>
+  <rect class="box-hl" x="284" y="44" width="100" height="50"/>
+  <text x="334" y="66" text-anchor="middle" class="mono">00001</text>
+  <text x="334" y="84" text-anchor="middle" class="tiny">DR = R1</text>
+  <rect class="box" x="384" y="44" width="320" height="50"/>
+  <text x="544" y="66" text-anchor="middle" class="mono">0000000000001110</text>
+  <text x="544" y="84" text-anchor="middle" class="tiny">Imm16 = 14（符号扩展为 x0000000E）</text>
+
+  <!-- ADD -->
+  <text x="64" y="128" class="lbl">R 型：ADD R1,R4,R2</text>
+  <text x="704" y="128" text-anchor="end" class="note">R4 = 6，R2 = 3 → R1 ← 6 + 3 = 9</text>
+  <rect class="box" x="64" y="138" width="120" height="50"/>
+  <text x="124" y="160" text-anchor="middle" class="mono">000000</text>
+  <text x="124" y="178" text-anchor="middle" class="tiny">opcode（R 型）</text>
+  <rect class="box" x="184" y="138" width="100" height="50"/>
+  <text x="234" y="160" text-anchor="middle" class="mono">00100</text>
+  <text x="234" y="178" text-anchor="middle" class="tiny">SR1 = R4</text>
+  <rect class="box" x="284" y="138" width="100" height="50"/>
+  <text x="334" y="160" text-anchor="middle" class="mono">00010</text>
+  <text x="334" y="178" text-anchor="middle" class="tiny">SR2 = R2</text>
+  <rect class="box-hl" x="384" y="138" width="100" height="50"/>
+  <text x="434" y="160" text-anchor="middle" class="mono">00001</text>
+  <text x="434" y="178" text-anchor="middle" class="tiny">DR = R1</text>
+  <rect class="box" x="484" y="138" width="100" height="50"/>
+  <text x="534" y="160" text-anchor="middle" class="mono">00000</text>
+  <text x="534" y="178" text-anchor="middle" class="tiny">未用</text>
+  <rect class="box" x="584" y="138" width="120" height="50"/>
+  <text x="644" y="160" text-anchor="middle" class="mono">000001</text>
+  <text x="644" y="178" text-anchor="middle" class="tiny">function = ADD</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 212 H692"/>
+  <text x="28" y="234" class="note">● 砖红框对照：I 型的 [20:16] 是 DR（R1）；R 型同一位段 [20:16] 是 SR2（R2），DR 挪到 [15:11]。</text>
+  <text x="28" y="256" class="note">● 两行汇编都先写目的寄存器，但机器码字段顺序是 opcode → SR1 →（SR2）→ DR → Imm16／function。</text>
+  <text x="28" y="278" class="note">● 宽度校验：ADDI 为 6 + 5 + 5 + 16 = 32 位；ADD 为 6 + 5 + 5 + 5 + 5 + 6 = 32 位。</text>
+  <text x="28" y="300" class="note">● 5 位寄存器编号：00000 = R0，00001 = R1，00010 = R2，00100 = R4；32 个寄存器正好用完 0—31。</text>
+</svg>

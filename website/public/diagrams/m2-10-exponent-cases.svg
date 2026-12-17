@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">单精度浮点数指数字段的四种取值情况</title>
+  <desc id="desc">单精度指数字段 e 为 0 到 255 的无符号数。1 ≤ e ≤ 254 为规格化数，值 = (−1)^s × 1.f × 2^(e−127)，实际指数 −126 到 127，隐藏位为 1。e = 0 为非规格化数或零，值 = (−1)^s × 0.f × 2^−126，隐藏位为 0，f = 0 时得 ±0。e = 255 时，f = 0 为 ±∞，f ≠ 0 为 NaN。</desc>
+  <rect width="720" height="420" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-accent{fill:none;stroke:#b4462a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <!-- Root -->
+  <rect x="200" y="24" width="320" height="52" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="360" y="47" text-anchor="middle" class="lbl">单精度指数字段 exponent（8 位）</text>
+  <text x="360" y="65" text-anchor="middle" class="tiny">记为 e：无符号数 0—255，先看它落在哪一档</text>
+
+  <!-- Bus -->
+  <path class="w" d="M360 76 V98 M133 98 H587 M133 98 V124 M360 98 V124 M587 98 V124"/>
+  <path class="w" d="M127 117 L133 125 L139 117"/>
+  <path class="w" d="M354 117 L360 125 L366 117"/>
+  <path class="w" d="M581 117 L587 125 L593 117"/>
+  <text x="145" y="118" class="small">1 ≤ e ≤ 254</text>
+  <text x="372" y="118" class="small">e = 0</text>
+  <text x="599" y="118" class="small">e = 255</text>
+
+  <!-- Normalized -->
+  <rect x="26" y="132" width="214" height="168" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="133" y="158" text-anchor="middle" class="lbl">规格化数</text>
+  <path class="w-thin" d="M42 166 H224"/>
+  <text x="40" y="190" class="small">值 = (−1)^s × 1.f × 2^(e − 127)</text>
+  <text x="40" y="214" class="small">· 实际指数 E = e − 127</text>
+  <text x="40" y="236" class="small">  （范围 −126 ～ 127）</text>
+  <text x="40" y="260" class="small">· 隐藏位 = 1，有效数字 1.f</text>
+  <text x="40" y="282" class="small">· e = 254 仍是规格化数</text>
+
+  <!-- Subnormal / zero -->
+  <rect x="253" y="132" width="214" height="168" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="360" y="158" text-anchor="middle" class="lbl">非规格化数 / 零</text>
+  <path class="w-thin" d="M269 166 H451"/>
+  <text x="267" y="190" class="small">值 = (−1)^s × 0.f × 2^−126</text>
+  <text x="267" y="214" class="small">· 隐藏位 = 0</text>
+  <text x="267" y="236" class="small">· 指数固定为 −126</text>
+  <text x="267" y="260" class="small">· f = 0 时得 ±0</text>
+  <text x="267" y="282" class="small">  （正负由 s 决定）</text>
+
+  <!-- Inf / NaN -->
+  <rect x="480" y="132" width="214" height="168" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="587" y="158" text-anchor="middle" class="lbl">无穷大 / NaN</text>
+  <path class="w-thin" d="M496 166 H678"/>
+  <text x="494" y="190" class="small">· f = 0 → ±∞</text>
+  <text x="494" y="212" class="small">  （正负由 s 决定）</text>
+  <text x="494" y="238" class="small">· f ≠ 0 → NaN</text>
+  <text x="494" y="262" class="small">  （Not a Number）</text>
+  <text x="494" y="284" class="small">· 不按普通数值公式求值</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 316 H692"/>
+  <text x="28" y="338" class="note">● 顺序：先切出 1 / 8 / 23 位字段 → 先判 exponent 是 0、1—254 还是 255 → 再套对应公式。</text>
+  <text x="28" y="360" class="note">● 指数全 0 时不要套规格化公式：E 固定 −126，隐藏位 0；−127 不是规格化单精度的实际指数。</text>
+  <text x="28" y="382" class="note">● 双精度平行规则：规格化 1—2046、偏置 1023、非规格化固定 2^−1022，e = 2047 为无穷／NaN。</text>
+  <text x="28" y="404" class="note">● 本图只画单精度分支；双精度只需把上图中的 127、255、−126 分别换成 1023、2047、−1022。</text>
+</svg>

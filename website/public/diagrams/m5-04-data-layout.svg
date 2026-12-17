@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="title desc">
+  <title id="title">M5-E01 求和程序的数据区与代码区地址布局</title>
+  <desc id="desc">数据区从 x0000600A 开始：.align 2 把地址对齐到 x0000600C，跳过 2 字节；numbers 是 10 个 .word，占 40 字节，地址 x0000600C 到 x00006033；sum 用 .space 4 预留 4 字节，地址 x00006034 到 x00006037；下一可用地址 x00006038。代码区从 x40000000 开始，每条指令 4 字节：main: ADDI R1,R0,numbers 在 x40000000，ADDI R3,R0,#0 在 x40000004，ADDI R2,R0,#10 在 x40000008，again: BEQZ R2,exit 在 x4000000C，LW R4,0(R1) 在 x40000010，ADD R3,R3,R4 在 x40000014，ADDI R1,R1,#4 在 x40000018，SUBI R2,R2,#1 在 x4000001C，J again 在 x40000020，exit: SW sum(R0),R3 在 x40000024，TRAP #0 在 x40000028，结束 LC 为 x4000002C。main、again、exit 三个标记所在行用砖红高亮；.global main 不占字节。</desc>
+  <rect width="720" height="470" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .box-pad{fill:#f1ece2;stroke:#746d63;stroke-width:1.2;stroke-dasharray:4 3}
+    .box-end{fill:#fff;stroke:#746d63;stroke-width:1.2;stroke-dasharray:4 3}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:15px;fill:#26231f}
+    .code{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11.5px;fill:#26231f}
+    .addr{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11px;fill:#746d63}
+  </style>
+
+  <text x="28" y="32" class="lbl">M5-E01 求和程序：数据区与代码区地址布局</text>
+  <text x="692" y="32" text-anchor="end" class="tiny">标记不占字节 · 每条指令 4 字节</text>
+
+  <!-- Data region -->
+  <text x="40" y="66" class="lbl">数据区 .data x0000600A</text>
+  <text x="312" y="66" text-anchor="end" class="tiny">地址向下递增</text>
+
+  <rect class="box-pad" x="40" y="84" width="272" height="24"/>
+  <text x="50" y="100" class="tiny" fill="#26231f">x0000600A—B：.align 2 补齐的 2 字节（非数据）</text>
+
+  <rect class="box" x="40" y="112" width="272" height="160"/>
+  <text x="54" y="139" class="mono">numbers:</text>
+  <text x="54" y="160" class="small">.word #10,#3,…（共 10 项，每项 4 字节）</text>
+  <text x="54" y="182" class="code" fill="#746d63">x0000600C — x00006033</text>
+  <text x="54" y="204" class="tiny">10 项 × 4 字节 = 40 字节</text>
+  <text x="176" y="250" text-anchor="middle" class="tiny">10 个 32 位整数，每项占 4 字节</text>
+
+  <rect class="box" x="40" y="276" width="272" height="16"/>
+  <text x="52" y="288" class="code">sum:  .space 4</text>
+  <text x="300" y="288" text-anchor="end" class="tiny">x00006034—x00006037</text>
+  <text x="40" y="308" class="tiny">预留 4 字节（内容未定）→ 下一可用地址 x00006038</text>
+
+  <!-- Code region -->
+  <text x="388" y="66" class="lbl">代码区 .text x40000000</text>
+  <text x="692" y="66" text-anchor="end" class="tiny">每条指令 4 字节</text>
+
+  <rect class="box-end" x="388" y="84" width="304" height="18"/>
+  <text x="398" y="97" class="tiny" fill="#26231f">.global main：声明全局标记，不占字节</text>
+
+  <text x="388" y="121" class="addr">x40000000</text>
+  <rect class="box-hl" x="462" y="108" width="230" height="18"/>
+  <text x="470" y="121" class="code">main: ADDI R1,R0,numbers</text>
+
+  <text x="388" y="141" class="addr">x40000004</text>
+  <rect class="box" x="462" y="128" width="230" height="18"/>
+  <text x="470" y="141" class="code">ADDI R3,R0,#0</text>
+
+  <text x="388" y="161" class="addr">x40000008</text>
+  <rect class="box" x="462" y="148" width="230" height="18"/>
+  <text x="470" y="161" class="code">ADDI R2,R0,#10</text>
+
+  <text x="388" y="181" class="addr">x4000000C</text>
+  <rect class="box-hl" x="462" y="168" width="230" height="18"/>
+  <text x="470" y="181" class="code">again: BEQZ R2,exit</text>
+
+  <text x="388" y="201" class="addr">x40000010</text>
+  <rect class="box" x="462" y="188" width="230" height="18"/>
+  <text x="470" y="201" class="code">LW R4,0(R1)</text>
+
+  <text x="388" y="221" class="addr">x40000014</text>
+  <rect class="box" x="462" y="208" width="230" height="18"/>
+  <text x="470" y="221" class="code">ADD R3,R3,R4</text>
+
+  <text x="388" y="241" class="addr">x40000018</text>
+  <rect class="box" x="462" y="228" width="230" height="18"/>
+  <text x="470" y="241" class="code">ADDI R1,R1,#4</text>
+
+  <text x="388" y="261" class="addr">x4000001C</text>
+  <rect class="box" x="462" y="248" width="230" height="18"/>
+  <text x="470" y="261" class="code">SUBI R2,R2,#1</text>
+
+  <text x="388" y="281" class="addr">x40000020</text>
+  <rect class="box" x="462" y="268" width="230" height="18"/>
+  <text x="470" y="281" class="code">J again</text>
+
+  <text x="388" y="301" class="addr">x40000024</text>
+  <rect class="box-hl" x="462" y="288" width="230" height="18"/>
+  <text x="470" y="301" class="code">exit: SW sum(R0),R3</text>
+
+  <text x="388" y="321" class="addr">x40000028</text>
+  <rect class="box" x="462" y="308" width="230" height="18"/>
+  <text x="470" y="321" class="code">TRAP #0</text>
+
+  <text x="388" y="341" class="addr">x4000002C</text>
+  <rect class="box-end" x="462" y="328" width="230" height="18"/>
+  <text x="470" y="341" class="tiny">结束：下一可用单元（LC = x4000002C）</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 366 H692"/>
+  <text x="28" y="386" class="note">● 标记不占字节：main、again、exit 只是记录当前 LC（砖红行）；.global main 同样不占字节。</text>
+  <text x="28" y="408" class="note">● 数据区：x0000600A 经 .align 2 对齐到 x0000600C；numbers 占 40 字节到 x00006034；</text>
+  <text x="43" y="430" class="note">sum 预留 4 字节，下一可用地址 x00006038。</text>
+  <text x="28" y="452" class="note">● 代码区：共 11 条指令，每条 4 字节，LC 从 x40000000 逐条推进到结束的 x4000002C。</text>
+</svg>

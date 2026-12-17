@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 534" width="720" height="534" role="img" aria-labelledby="title desc">
+  <title id="title">多模块程序：分别汇编、链接、生成可执行映像</title>
+  <desc id="desc">汇编模块 A（代码，引用 .extern numbers）经汇编器生成目标模块 A（numbers 尚未解析）；汇编模块 B（数据，导出 .global numbers）经汇编器生成目标模块 B（含全局定义 numbers）；C 源文件经编译器生成目标模块 C。三个目标模块送入链接器：组合多个目标模块、重新分配存储空间、把 .extern 对应到 .global 并检查未解析引用与重复定义，最终生成可执行映像，交给加载器装入存储器运行。局部标记只在本模块内解析。</desc>
+  <rect width="720" height="534" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <text x="28" y="28" class="lbl">多模块程序怎样变成可执行映像（分别翻译 → 链接 → 加载运行）</text>
+
+  <!-- Sources -->
+  <rect class="box" x="28" y="42" width="220" height="54"/>
+  <text x="40" y="64" class="field">汇编模块 A（代码）</text>
+  <text x="40" y="83" class="tiny">引用 .extern numbers</text>
+
+  <rect class="box" x="264" y="42" width="220" height="54"/>
+  <text x="276" y="64" class="field">汇编模块 B（数据）</text>
+  <text x="276" y="83" class="tiny">导出 .global numbers</text>
+
+  <rect class="box" x="500" y="42" width="192" height="54"/>
+  <text x="512" y="64" class="field">C 源文件</text>
+  <text x="512" y="83" class="tiny">高级语言程序</text>
+
+  <!-- Arrows sources -> translators -->
+  <path class="w" d="M138 96 V120 M133 116 L138 124 L143 116"/>
+  <path class="w" d="M374 96 V120 M369 116 L374 124 L379 116"/>
+  <path class="w" d="M596 96 V120 M591 116 L596 124 L601 116"/>
+
+  <!-- Translators -->
+  <rect class="box" x="28" y="128" width="220" height="50"/>
+  <text x="40" y="150" class="field">汇编器</text>
+  <text x="40" y="168" class="tiny">只翻译本模块；未解析引用先保留</text>
+
+  <rect class="box" x="264" y="128" width="220" height="50"/>
+  <text x="276" y="150" class="field">汇编器</text>
+  <text x="276" y="168" class="tiny">只翻译本模块；导出全局标记</text>
+
+  <rect class="box" x="500" y="128" width="192" height="50"/>
+  <text x="512" y="150" class="field">编译器</text>
+  <text x="512" y="168" class="tiny">翻译单个 C 模块</text>
+
+  <!-- Arrows translators -> objects -->
+  <path class="w" d="M138 178 V202 M133 198 L138 206 L143 198"/>
+  <path class="w" d="M374 178 V202 M369 198 L374 206 L379 198"/>
+  <path class="w" d="M596 178 V202 M591 198 L596 206 L601 198"/>
+
+  <!-- Object modules -->
+  <rect class="box" x="28" y="210" width="220" height="54"/>
+  <text x="40" y="232" class="field">目标模块 A</text>
+  <text x="40" y="251" class="tiny">带未解析引用 numbers</text>
+
+  <rect class="box" x="264" y="210" width="220" height="54"/>
+  <text x="276" y="232" class="field">目标模块 B</text>
+  <text x="276" y="251" class="tiny">含全局定义 numbers</text>
+
+  <rect class="box" x="500" y="210" width="192" height="54"/>
+  <text x="512" y="232" class="field">目标模块 C</text>
+  <text x="512" y="251" class="tiny">编译后的目标代码</text>
+
+  <!-- Converge bus to linker -->
+  <path class="w" d="M138 264 V286 M374 264 V286 M596 264 V286 M138 286 H596 M194 286 V300"/>
+  <path class="w" d="M189 296 L194 304 L199 296"/>
+
+  <!-- Linker -->
+  <rect class="box" x="28" y="306" width="332" height="104"/>
+  <text x="42" y="330" class="field">链接器（Linker）</text>
+  <text x="42" y="354" class="small">① 组合多个目标模块，合并代码与数据</text>
+  <text x="42" y="374" class="small">② 重新分配存储空间：组合各模块的 .text／.data</text>
+  <text x="42" y="394" class="small">③ 解析 .extern ↔ .global，检查未解析与重复定义</text>
+
+  <path class="w" d="M360 358 H388 M382 353 L390 358 L382 363"/>
+
+  <!-- Executable image -->
+  <rect class="box-hl" x="396" y="306" width="296" height="104"/>
+  <text x="410" y="330" class="field">可执行映像（.bin）</text>
+  <text x="410" y="354" class="small">· 多个目标模块合并成一个程序</text>
+  <text x="410" y="374" class="small">· 符号引用已填好最终地址或偏移</text>
+  <text x="410" y="394" class="small">· 交给加载器装入存储器运行</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 430 H692"/>
+  <text x="28" y="450" class="note">● 汇编器／编译器各翻译一个模块；A 引用的 numbers 在 B 中，汇编 A 时可先留未解析引用。</text>
+  <text x="28" y="472" class="note">● 链接器才负责跨模块：合并目标模块、分配存储空间、把 .extern 配对到唯一的 .global 定义。</text>
+  <text x="28" y="494" class="note">● 找不到定义（未解析引用）或同一 .global 被多个模块重复定义，链接不能正常完成。</text>
+  <text x="28" y="516" class="note">● 局部标记只在本模块内解析：不同模块可以用同名局部标记，互不影响。</text>
+</svg>

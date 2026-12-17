@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">32 位 DLX 指令的 R／I／J 三型格式并排位段图</title>
+  <desc id="desc">三种格式均为 32 位。I 型：[31:26] opcode、[25:21] SR1、[20:16] DR、[15:0] Imm16。R 型：[31:26] 固定 000000、[25:21] SR1、[20:16] SR2、[15:11] DR、[10:6] 未用、[5:0] function。J 型：[31:26] opcode、[25:0] Imm26。opcode 固定在最高 6 位，寄存器字段固定 5 位；砖红框标出目的寄存器 DR 的位置：I 型在 [20:16]，R 型在 [15:11]。</desc>
+  <rect width="720" height="440" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .guide{fill:none;stroke:#dcd5c9;stroke-width:1;stroke-dasharray:3 4}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <text x="64" y="46" class="tiny">高位 bit 31</text>
+  <text x="384" y="46" text-anchor="middle" class="note">每条指令固定 32 位（bit 31 → bit 0）</text>
+  <text x="704" y="46" text-anchor="end" class="tiny">低位 bit 0</text>
+
+  <!-- Alignment guides -->
+  <path class="guide" d="M184 58 V292"/>
+  <path class="guide" d="M284 76 V218"/>
+  <path class="guide" d="M384 76 V218"/>
+  <path class="guide" d="M484 76 V218"/>
+  <path class="guide" d="M584 76 V218"/>
+
+  <!-- I-type -->
+  <text x="16" y="118" class="lbl">I 型</text>
+  <rect class="box" x="64" y="86" width="120" height="54"/>
+  <text x="124" y="109" text-anchor="middle" class="field">opcode</text>
+  <text x="124" y="127" text-anchor="middle" class="tiny">[31:26] · 6 位</text>
+  <rect class="box" x="184" y="86" width="100" height="54"/>
+  <text x="234" y="109" text-anchor="middle" class="field">SR1</text>
+  <text x="234" y="127" text-anchor="middle" class="tiny">[25:21] · 5 位</text>
+  <rect class="box-hl" x="284" y="86" width="100" height="54"/>
+  <text x="334" y="109" text-anchor="middle" class="field">DR</text>
+  <text x="334" y="127" text-anchor="middle" class="tiny">[20:16] · 5 位</text>
+  <rect class="box" x="384" y="86" width="320" height="54"/>
+  <text x="544" y="109" text-anchor="middle" class="field">Imm16</text>
+  <text x="544" y="127" text-anchor="middle" class="tiny">[15:0] · 16 位（立即数／偏移）</text>
+
+  <!-- R-type -->
+  <text x="16" y="188" class="lbl">R 型</text>
+  <rect class="box" x="64" y="156" width="120" height="54"/>
+  <text x="124" y="179" text-anchor="middle" class="field">opcode</text>
+  <text x="124" y="197" text-anchor="middle" class="tiny">[31:26] · 固定 000000</text>
+  <rect class="box" x="184" y="156" width="100" height="54"/>
+  <text x="234" y="179" text-anchor="middle" class="field">SR1</text>
+  <text x="234" y="197" text-anchor="middle" class="tiny">[25:21] · 5 位</text>
+  <rect class="box" x="284" y="156" width="100" height="54"/>
+  <text x="334" y="179" text-anchor="middle" class="field">SR2</text>
+  <text x="334" y="197" text-anchor="middle" class="tiny">[20:16] · 5 位</text>
+  <rect class="box-hl" x="384" y="156" width="100" height="54"/>
+  <text x="434" y="179" text-anchor="middle" class="field">DR</text>
+  <text x="434" y="197" text-anchor="middle" class="tiny">[15:11] · 5 位</text>
+  <rect class="box" x="484" y="156" width="100" height="54"/>
+  <text x="534" y="179" text-anchor="middle" class="field">未用</text>
+  <text x="534" y="197" text-anchor="middle" class="tiny">[10:6] · 5 位</text>
+  <rect class="box" x="584" y="156" width="120" height="54"/>
+  <text x="644" y="179" text-anchor="middle" class="field">function</text>
+  <text x="644" y="197" text-anchor="middle" class="tiny">[5:0] · 6 位</text>
+
+  <!-- J-type -->
+  <text x="16" y="258" class="lbl">J 型</text>
+  <rect class="box" x="64" y="226" width="120" height="54"/>
+  <text x="124" y="249" text-anchor="middle" class="field">opcode</text>
+  <text x="124" y="267" text-anchor="middle" class="tiny">[31:26] · 6 位</text>
+  <rect class="box" x="184" y="226" width="520" height="54"/>
+  <text x="444" y="249" text-anchor="middle" class="field">Imm26</text>
+  <text x="444" y="267" text-anchor="middle" class="tiny">[25:0] · 26 位（J 的偏移；TRAP 的向量）</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 310 H692"/>
+  <text x="28" y="332" class="note">● 三种格式都是 32 位；opcode 固定在最高 6 位 [31:26]，寄存器编号固定 5 位（可表示 R0—R31）。</text>
+  <text x="28" y="354" class="note">● I 型：[25:21] 源寄存器 SR1，[20:16] 目的寄存器 DR，[15:0] 16 位立即数／偏移。</text>
+  <text x="28" y="376" class="note">● R 型：[31:26] 固定 000000，只说明“R 型格式”；具体运算看 [5:0] function（两次译码）。</text>
+  <text x="28" y="398" class="note">● 砖红框为 DR：I 型在 [20:16]，R 型挪到 [15:11]；R 型同一段 [20:16] 放的是 SR2，不是 DR。</text>
+  <text x="28" y="420" class="note">● J 型：[25:0] 是 26 位偏移（J）或服务向量（TRAP）；JR 用 [25:21] 指定寄存器，[20:0] 未用。</text>
+</svg>

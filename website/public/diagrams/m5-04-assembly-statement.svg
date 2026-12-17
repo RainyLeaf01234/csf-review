@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 334" width="720" height="334" role="img" aria-labelledby="title desc">
+  <title id="title">一行汇编语句的四部分及各自去向</title>
+  <desc id="desc">例：again: beqz r2, exit ; 剩余次数为 0 则跳到 exit。标记 again: 可选，不占字节，把当前地址记入符号表；操作码 beqz 必须有，翻译成最高 6 位 opcode 字段（BEQZ = 101000）；操作数 r2, exit 拆成寄存器编号字段和 Imm16 偏移，exit 要查符号表算偏移；注释以分号开始到行尾，可选，汇编器直接忽略，不占字节、不进入机器码。</desc>
+  <rect width="720" height="334" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+    .w-dash{fill:none;stroke:#746d63;stroke-width:1.2;stroke-dasharray:4 3;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:14px;fill:#26231f}
+  </style>
+
+  <text x="28" y="32" class="lbl">一行汇编语句拆成四部分（例：again: beqz r2, exit）</text>
+
+  <!-- Statement parts -->
+  <rect class="box" x="28" y="46" width="106" height="62"/>
+  <text x="81" y="77" text-anchor="middle" class="mono">again:</text>
+  <text x="81" y="96" text-anchor="middle" class="tiny">标记 · 可选</text>
+
+  <rect class="box" x="146" y="46" width="120" height="62"/>
+  <text x="206" y="77" text-anchor="middle" class="mono">beqz</text>
+  <text x="206" y="96" text-anchor="middle" class="tiny">操作码 · 必须有</text>
+
+  <rect class="box" x="278" y="46" width="140" height="62"/>
+  <text x="348" y="77" text-anchor="middle" class="mono">r2, exit</text>
+  <text x="348" y="96" text-anchor="middle" class="tiny">操作数 · 视指令而定</text>
+
+  <rect class="box" x="430" y="46" width="262" height="62"/>
+  <text x="561" y="77" text-anchor="middle" class="mono">; 剩余次数为 0 则跳到 exit</text>
+  <text x="561" y="96" text-anchor="middle" class="tiny">注释 · 可选</text>
+
+  <!-- Arrows to outcomes -->
+  <path class="w" d="M81 108 V134 M76 130 L81 138 L86 130"/>
+  <path class="w" d="M206 108 V134 M201 130 L206 138 L211 130"/>
+  <path class="w" d="M348 108 V134 M343 130 L348 138 L353 130"/>
+  <path class="w-dash" d="M561 108 V134"/>
+  <path class="w-thin" d="M556 130 L561 138 L566 130"/>
+
+  <!-- Outcomes -->
+  <rect class="box" x="28" y="140" width="106" height="70"/>
+  <text x="81" y="161" text-anchor="middle" class="small">不占字节</text>
+  <text x="81" y="180" text-anchor="middle" class="tiny">记入符号表</text>
+  <text x="81" y="198" text-anchor="middle" class="tiny">（只记地址）</text>
+
+  <rect class="box" x="146" y="140" width="120" height="70"/>
+  <text x="206" y="161" text-anchor="middle" class="small">翻译成 opcode</text>
+  <text x="206" y="180" text-anchor="middle" class="tiny">字段（最高 6 位）</text>
+  <text x="206" y="198" text-anchor="middle" class="tiny">BEQZ = 101000</text>
+
+  <rect class="box" x="278" y="140" width="140" height="70"/>
+  <text x="348" y="161" text-anchor="middle" class="small">拆成寄存器字段</text>
+  <text x="348" y="180" text-anchor="middle" class="tiny">和 Imm16 偏移</text>
+  <text x="348" y="198" text-anchor="middle" class="tiny">exit 查表算偏移</text>
+
+  <rect class="box" x="430" y="140" width="262" height="70"/>
+  <text x="561" y="161" text-anchor="middle" class="small">分号 ; 起到行尾，汇编器直接忽略</text>
+  <text x="561" y="180" text-anchor="middle" class="tiny">不占字节，不进入机器码</text>
+  <text x="561" y="198" text-anchor="middle" class="tiny">可单独成行，也可跟在指令后面</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 232 H692"/>
+  <text x="28" y="252" class="note">● 标记和注释都不占字节、不进机器码；伪操作以点 . 开头，负责安排数据区／代码区，不是 CPU 指令。</text>
+  <text x="28" y="274" class="note">● 标记以冒号结尾，名字以字母、下划线或 $ 开头；操作码是保留字，不能拿来当标记名。</text>
+  <text x="28" y="296" class="note">● 汇编不区分大小写、自由格式：操作码和操作数之间用空白或逗号分隔，对齐只为好读。</text>
+  <text x="28" y="318" class="note">● 另外两行：main: addi r1, r0, numbers（装数据区首地址）；exit: sw sum(r0), r3（存回累加和）。</text>
+</svg>

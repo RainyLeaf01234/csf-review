@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" width="720" height="384" role="img" aria-labelledby="title desc">
+  <title id="title">IEEE 754 单精度与双精度存储位段</title>
+  <desc id="desc">单精度 32 位：1 位符号 s（bit 31）、8 位指数字段 exponent（bit 30—23）、23 位分数字段 fraction（bit 22—0），偏置 127。双精度 64 位：1 位符号 s（bit 63）、11 位指数字段 exponent（bit 62—52）、52 位分数字段 fraction（bit 51—0），偏置 1023。指数存成偏置后的无符号字段 e = E + 偏置。</desc>
+  <rect width="720" height="384" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;fill:#8a3b20}
+    .sym-sm{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:12px;fill:#8a3b20}
+  </style>
+
+  <text x="40" y="32" class="lbl">IEEE 754 单精度与双精度的存储位段</text>
+
+  <!-- Single precision -->
+  <text x="40" y="62" class="lbl">单精度 · 32 位（float）</text>
+  <text x="680" y="62" text-anchor="end" class="lbl">偏置 = 127</text>
+  <text x="50" y="96" text-anchor="middle" class="tiny">31</text>
+  <text x="210" y="96" text-anchor="middle" class="tiny">23</text>
+  <text x="670" y="96" text-anchor="middle" class="tiny">0</text>
+
+  <rect x="40" y="104" width="20" height="46" fill="#f4e3d8" stroke="#b4462a" stroke-width="1.6"/>
+  <text x="50" y="133" text-anchor="middle" class="sym">s</text>
+  <rect x="60" y="104" width="160" height="46" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="140" y="125" text-anchor="middle" class="lbl">exponent</text>
+  <text x="140" y="142" text-anchor="middle" class="tiny">8 位 · [30:23]</text>
+  <rect x="220" y="104" width="460" height="46" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="450" y="125" text-anchor="middle" class="lbl">fraction</text>
+  <text x="450" y="142" text-anchor="middle" class="tiny">23 位 · [22:0]</text>
+
+  <text x="40" y="168" class="tiny">符号位 s</text>
+  <text x="88" y="168" class="tiny">指数 e（偏置后的无符号数）</text>
+  <text x="450" y="168" text-anchor="middle" class="tiny">分数字段 f（小数点后的位；规格化数隐含前导 1）</text>
+
+  <text x="40" y="196" class="note">规格化数（1 ≤ e ≤ 254）：值 = (−1)^s × 1.f × 2^(e − 127)</text>
+
+  <!-- Double precision -->
+  <text x="40" y="234" class="lbl">双精度 · 64 位（double）</text>
+  <text x="680" y="234" text-anchor="end" class="lbl">偏置 = 1023</text>
+  <text x="45" y="256" text-anchor="middle" class="tiny">63</text>
+  <text x="155" y="256" text-anchor="middle" class="tiny">52</text>
+  <text x="675" y="256" text-anchor="middle" class="tiny">0</text>
+
+  <rect x="40" y="264" width="10" height="42" fill="#f4e3d8" stroke="#b4462a" stroke-width="1.4"/>
+  <text x="45" y="290" text-anchor="middle" class="sym-sm">s</text>
+  <rect x="50" y="264" width="110" height="42" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="105" y="282" text-anchor="middle" class="lbl">exponent</text>
+  <text x="105" y="298" text-anchor="middle" class="tiny">11 位 · [62:52]</text>
+  <rect x="160" y="264" width="520" height="42" fill="#fff" stroke="#26231f" stroke-width="1.8"/>
+  <text x="420" y="282" text-anchor="middle" class="lbl">fraction</text>
+  <text x="420" y="298" text-anchor="middle" class="tiny">52 位 · [51:0]</text>
+
+  <text x="40" y="330" class="note">● 单精度：E = e − 127；e = 1—254 规格化，e = 0 非规格化数／零，e = 255 无穷／NaN。</text>
+  <text x="40" y="352" class="note">● 双精度：E = e − 1023；e = 1—2046 规格化，e = 0 非规格化／零（指数 2^−1022），e = 2047 无穷／NaN。</text>
+  <text x="40" y="374" class="note">● e = E + 偏置；指数字段本身是无符号数，可直接比较大小；实际指数 E 才用于 2^E 计算。</text>
+</svg>

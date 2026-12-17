@@ -59,6 +59,13 @@ C 程序里写着变量、算术表达式、`if` 和循环，但 DLX 指令只�
 
 下面结合教材和课件的例子看几个关键位置。
 
+```diagram
+id: m5-07-control-translation
+alt: 左右两栏跳转骨架：if-else 先 BEQZ R16,else 在 x 等于 0 时跳 else，then 块后 J done 跳过 else，两路在 done 汇合；while 先 ADDI 初始化，loop 处 SLTI R8,R16,#10 再 BEQZ R8,done 不成立退出，循环体后 ADDI 更新并 J loop 回跳，done 为出口。
+caption: 图 M5-07a if-else 与 while 的跳转骨架：条件分支、跳过 else 的 J、回跳的 J 和出口
+source: 依据教材 11.5（印刷 191—194／PDF 201—204）与课件 C07 p90—100 的 if-else、while 翻译例由网页自绘，仅作示意，非教材原图
+```
+
 ### 例1：带赋值的 `if`
 
 ```c

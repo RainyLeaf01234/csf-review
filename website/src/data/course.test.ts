@@ -162,8 +162,30 @@ describe('课程静态数据', () => {
     expect(() => validateCourseDiagrams(course, diagramsDir)).not.toThrow();
   });
 
+  it('浮点、指令格式与汇编语言知识点附新增网页自绘示意图且文件齐全', () => {
+    const owners = ['M2-10', 'M4-02', 'M5-04', 'M5-05', 'M5-06', 'M5-07', 'M5-20'];
+    const ids: string[] = [];
+    for (const ownerId of owners) {
+      const point = course.knowledgePoints.find((item) => item.id === ownerId);
+      expect(point, ownerId).toBeDefined();
+      const blocks = diagramBlocks(point!.body);
+      expect(blocks.length, ownerId).toBeGreaterThan(0);
+      for (const fields of blocks) {
+        expect(fields.id, ownerId).toMatch(/^[a-z0-9][a-z0-9-]*$/);
+        expect(fields.alt?.length, fields.id).toBeGreaterThan(0);
+        expect(fields.caption?.length, fields.id).toBeGreaterThan(0);
+        expect(fields.source, fields.id).toContain('由网页自绘');
+        expect(fields.source, fields.id).toContain('非教材原图');
+        expect(existsSync(join(diagramsDir, `${fields.id}.svg`)), fields.id).toBe(true);
+        ids.push(fields.id);
+      }
+    }
+    expect(ids).toHaveLength(13);
+    expect(new Set(ids).size).toBe(13);
+  });
+
   it('拒绝缺失 SVG、非法图ID与空图题的示意图块', () => {
-    expect(() => validateCourseDiagrams(course, resolve(process.cwd(), 'public/diagrams-missing'))).toThrow('m3-01-cmos-inverter.svg');
+    expect(() => validateCourseDiagrams(course, resolve(process.cwd(), 'public/diagrams-missing'))).toThrow('m2-10-ieee754-format.svg');
 
     const badId = structuredClone(course);
     const badIdPoint = badId.knowledgePoints.find((point) => point.id === 'M3-01')!;

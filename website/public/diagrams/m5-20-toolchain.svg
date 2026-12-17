@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 422" width="720" height="422" role="img" aria-labelledby="title desc">
+  <title id="title">DLX 工具链：单文件一条龙入口与 MultiLinker 多文件流程</title>
+  <desc id="desc">单文件：.dlx 源文件经汇编得到 .link 目标文件，经链接得到 .bin 可执行文件，再启动模拟器运行与调试。一条龙 Assemble, Link and Run 自动完成汇编、链接、启动模拟器；单独启动 Simulate.exe 要用 File → Load Program 手动加载 .bin。多文件 MultiLinker：Add 选择 .dlx 源文件（不是 .link）并设置输出 Path 与 bin 名 Name；Build 汇编并链接生成 .bin；Run 启动模拟器加载 .bin，并查看寄存器、存储器与输出。</desc>
+  <rect width="720" height="422" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <text x="28" y="30" class="lbl">DLX 工具链：一条龙入口与 MultiLinker 流程</text>
+
+  <!-- Single-file chain -->
+  <rect class="box" x="28" y="48" width="152" height="70"/>
+  <text x="104" y="76" text-anchor="middle" class="field">.dlx 源文件</text>
+  <text x="104" y="96" text-anchor="middle" class="tiny">汇编源程序</text>
+
+  <path class="w" d="M182 83 H208 M202 78 L210 83 L202 88"/>
+  <text x="196" y="74" text-anchor="middle" class="tiny">汇编</text>
+
+  <rect class="box" x="214" y="48" width="152" height="70"/>
+  <text x="290" y="76" text-anchor="middle" class="field">.link 目标文件</text>
+  <text x="290" y="96" text-anchor="middle" class="tiny">汇编后的目标模块</text>
+
+  <path class="w" d="M368 83 H394 M388 78 L396 83 L388 88"/>
+  <text x="382" y="74" text-anchor="middle" class="tiny">链接</text>
+
+  <rect class="box" x="400" y="48" width="152" height="70"/>
+  <text x="476" y="76" text-anchor="middle" class="field">.bin 可执行文件</text>
+  <text x="476" y="96" text-anchor="middle" class="tiny">链接后的可执行映像</text>
+
+  <path class="w" d="M554 83 H580 M574 78 L582 83 L574 88"/>
+  <text x="566" y="74" text-anchor="middle" class="tiny">启动</text>
+
+  <rect class="box-hl" x="586" y="48" width="106" height="70"/>
+  <text x="639" y="76" text-anchor="middle" class="field">模拟器</text>
+  <text x="639" y="96" text-anchor="middle" class="tiny">运行与调试</text>
+
+  <text x="28" y="142" class="note">● Assemble, Link and Run 按顺序完成 汇编 → 链接 → 启动模拟器。</text>
+  <text x="28" y="164" class="note">● 单独启动 Simulate.exe 不会自动装入程序：要用 File → Load Program 选择 .bin 加载后才能运行。</text>
+
+  <path class="w-thin" d="M28 184 H692"/>
+
+  <!-- MultiLinker -->
+  <text x="28" y="208" class="lbl">多文件：MultiLinker 的 Build 与 Run</text>
+
+  <rect class="box" x="28" y="224" width="200" height="72"/>
+  <text x="40" y="247" class="field">① Add 添加文件</text>
+  <text x="40" y="266" class="tiny">选 .dlx 源文件（不是 .link）</text>
+  <text x="40" y="284" class="tiny">设输出 Path 与 bin 名 Name</text>
+
+  <path class="w" d="M230 260 H244 M240 255 L248 260 L240 265"/>
+
+  <rect class="box" x="252" y="224" width="180" height="72"/>
+  <text x="264" y="247" class="field">② Build</text>
+  <text x="264" y="266" class="tiny">汇编 + 链接，生成 .bin</text>
+  <text x="264" y="284" class="tiny">改过源程序要重新 Build</text>
+
+  <path class="w" d="M434 260 H448 M444 255 L452 260 L444 265"/>
+
+  <rect class="box" x="456" y="224" width="236" height="72"/>
+  <text x="468" y="247" class="field">③ Run 并查看结果</text>
+  <text x="468" y="266" class="tiny">启动模拟器并加载生成的 .bin</text>
+  <text x="468" y="284" class="tiny">查看寄存器、存储器与输出</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 318 H692"/>
+  <text x="28" y="338" class="note">● 三种文件别混：.dlx 是汇编源文件，.link 是汇编器输出的目标文件，.bin 是链接器输出的可执行映像。</text>
+  <text x="28" y="360" class="note">● MultiLinker 的 Add 只选 .dlx 源文件；改完源程序要重新 Build 再 Run，否则 Run 的是旧 .bin。</text>
+  <text x="28" y="382" class="note">● 分别汇编成功只说明单模块合法；跨模块 .extern 能否配上，要到 Build 的链接阶段才见分晓。</text>
+  <text x="28" y="404" class="note">● 链接成功也不等于逻辑正确：循环条件、寄存器用错要在模拟器里单步／断点调试才能发现。</text>
+</svg>

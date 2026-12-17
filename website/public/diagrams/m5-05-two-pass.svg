@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448" role="img" aria-labelledby="title desc">
+  <title id="title">两趟汇编：第一趟算地址建符号表，第二趟查表编码生成机器码</title>
+  <desc id="desc">汇编源程序先给第一趟：维护位置计数器 LC，按占字节推进，遇到标记就记录当前 LC，不翻译具体机器码。第一趟输出符号表：numbers=x0000600C，sum=x00006034，main=x40000000，again=x4000000C，exit=x40000024。第二趟再读同一份源程序并查符号表：替换标记、以取指后 PC 为基准算偏移、拼成 32 位机器码字段。输出例：ADDI R1,R0,numbers 为 000001 00000 00001 0110 0000 0000 1100；BEQZ R2,exit 为 101000 00010 00000 0000 0000 0001 0100；SW sum(R0),R3 为 011101 00000 00011 0110 0000 0011 0100。</desc>
+  <rect width="720" height="448" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11.5px;fill:#26231f}
+    .instr{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11.5px;fill:#746d63}
+    .bits{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11.5px;fill:#26231f}
+  </style>
+
+  <!-- Row 1: pass 1 -->
+  <rect class="box" x="28" y="40" width="200" height="120"/>
+  <text x="42" y="64" class="field">汇编源程序</text>
+  <text x="42" y="90" class="small">M5-E01 求和程序</text>
+  <text x="42" y="112" class="small">.data／.text 两个段</text>
+  <text x="42" y="134" class="small">指令 + 伪操作 + 标记</text>
+
+  <path class="w" d="M228 100 H256 M250 95 L258 100 L250 105"/>
+
+  <rect class="box" x="262" y="40" width="200" height="120"/>
+  <text x="276" y="64" class="field">第一趟：只算位置</text>
+  <text x="276" y="88" class="small">① 维护 LC，按占字节推进</text>
+  <text x="276" y="108" class="small">② 遇标记：记录当前 LC</text>
+  <text x="276" y="128" class="small">③ 不看指令如何编码</text>
+  <text x="276" y="148" class="small">④ 输出：符号表</text>
+
+  <path class="w" d="M462 100 H490 M484 95 L492 100 L484 105"/>
+
+  <rect class="box" x="496" y="40" width="196" height="120"/>
+  <text x="510" y="62" class="field">符号表（标记→地址）</text>
+  <text x="510" y="82" class="mono">numbers</text>
+  <text x="596" y="82" class="mono">x0000600C</text>
+  <text x="510" y="97" class="mono">sum</text>
+  <text x="596" y="97" class="mono">x00006034</text>
+  <text x="510" y="112" class="mono">main</text>
+  <text x="596" y="112" class="mono">x40000000</text>
+  <text x="510" y="127" class="mono">again</text>
+  <text x="596" y="127" class="mono">x4000000C</text>
+  <text x="510" y="142" class="mono">exit</text>
+  <text x="596" y="142" class="mono">x40000024</text>
+
+  <!-- Arrow from symbol table down to pass 2 -->
+  <path class="w" d="M594 160 V188 M589 182 L594 190 L599 182"/>
+
+  <!-- Row 2: pass 2 -->
+  <rect class="box" x="28" y="192" width="424" height="148"/>
+  <text x="42" y="214" class="field">目标机器码（第二趟输出）</text>
+  <text x="42" y="236" class="instr">ADDI R1,R0,numbers</text>
+  <text x="42" y="251" class="bits">000001 00000 00001 0110 0000 0000 1100</text>
+  <text x="42" y="270" class="instr">BEQZ R2,exit</text>
+  <text x="42" y="285" class="bits">101000 00010 00000 0000 0000 0001 0100</text>
+  <text x="42" y="304" class="instr">SW sum(R0),R3</text>
+  <text x="42" y="319" class="bits">011101 00000 00011 0110 0000 0011 0100</text>
+
+  <path class="w" d="M496 266 H460 M464 261 L456 266 L464 271"/>
+
+  <rect class="box" x="496" y="192" width="196" height="148"/>
+  <text x="510" y="216" class="field">第二趟：查表编码</text>
+  <text x="510" y="242" class="small">① 查符号表，替换标记</text>
+  <text x="510" y="264" class="small">② 算偏移（基准=取指后 PC）</text>
+  <text x="510" y="286" class="small">③ 拼成 32 位机器码字段</text>
+  <text x="510" y="308" class="small">④ 高地址用 LHI + 低位展开</text>
+  <text x="510" y="330" class="tiny">同一份源程序读两遍</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 362 H692"/>
+  <text x="28" y="382" class="note">● 第一趟只需知道每行占几个字节、标记在哪里；符号值只是地址，不生成机器码。</text>
+  <text x="28" y="404" class="note">● 第二趟时所有标记地址已在符号表里，前向引用（如 BEQZ 引用后面的 exit）自然解决。</text>
+  <text x="28" y="426" class="note">● 偏移基准是“本条指令取指后的 PC = 本条地址 + 4”：BEQZ 用 16 位，J 用 26 位。</text>
+</svg>

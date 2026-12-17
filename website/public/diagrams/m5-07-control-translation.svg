@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">if-else 与 while 的 DLX 跳转骨架</title>
+  <desc id="desc">左栏 if-else：BEQZ R16,else 在 x 等于 0 时跳到 else 行；then 块为 ADDI R17,R17,#1 与 SUBI R18,R18,#1；J done 跳过 else 块；else 块为 SUBI R17,R17,#1 与 ADDI R18,R18,#1；两条路在 done 汇合。右栏 while：ADDI R16,R0,#0 初始化；loop 处 SLTI R8,R16,#10 判断 i 小于 10；BEQZ R8,done 在条件不成立时退出到 done；循环体之后 ADDI R16,R16,#1 更新，J loop 回跳到循环入口再判断。条件值放在临时寄存器，再用 BEQZ／BNEZ 判断。</desc>
+  <rect width="720" height="360" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .code{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:12px;fill:#26231f}
+  </style>
+
+  <text x="28" y="30" class="lbl">控制结构翻译：if-else 与 while 的跳转骨架</text>
+
+  <!-- if-else panel -->
+  <rect class="box" x="28" y="46" width="324" height="190"/>
+  <text x="44" y="68" class="field">if-else 的两条跳转</text>
+  <text x="336" y="68" text-anchor="end" class="tiny">x=R16, y=R17, z=R18</text>
+
+  <text x="68" y="96" class="code">BEQZ R16, else</text>
+  <text x="68" y="116" class="code">ADDI R17, R17, #1</text>
+  <text x="68" y="136" class="code">SUBI R18, R18, #1</text>
+  <text x="68" y="156" class="code">J done</text>
+  <text x="68" y="176" class="code">else: SUBI R17, R17, #1</text>
+  <text x="68" y="196" class="code">ADDI R18, R18, #1</text>
+  <text x="68" y="216" class="code">done:</text>
+
+  <!-- BEQZ -> else -->
+  <path class="w" d="M174 92 H330 V172 H252"/>
+  <path class="w" d="M258 167 L250 172 L258 177"/>
+  <text x="206" y="86" class="tiny" fill="#b4462a">x == 0 时跳 else</text>
+
+  <!-- J -> done (left lane) -->
+  <path class="w" d="M64 152 H42 V212 H56"/>
+  <path class="w" d="M54 207 L62 212 L54 217"/>
+  <text x="122" y="160" class="tiny" fill="#b4462a">跳过 else 块</text>
+
+  <!-- while panel -->
+  <rect class="box" x="368" y="46" width="324" height="190"/>
+  <text x="384" y="68" class="field">while：回跳与出口</text>
+  <text x="676" y="68" text-anchor="end" class="tiny">i=R16, 临时 R8</text>
+
+  <text x="408" y="96" class="code">ADDI R16, R0, #0</text>
+  <text x="408" y="116" class="code">loop: SLTI R8, R16, #10</text>
+  <text x="408" y="136" class="code">BEQZ R8, done</text>
+  <text x="408" y="156" class="code">...</text>
+  <text x="456" y="156" class="tiny">循环体：调用 printf 等</text>
+  <text x="408" y="176" class="code">ADDI R16, R16, #1</text>
+  <text x="408" y="196" class="code">J loop</text>
+  <text x="408" y="216" class="code">done:</text>
+
+  <!-- J -> loop (left lane) -->
+  <path class="w" d="M404 192 H384 V112 H396"/>
+  <path class="w" d="M396 107 L404 112 L396 117"/>
+  <text x="466" y="200" class="tiny" fill="#b4462a">回 loop 再判断</text>
+
+  <!-- BEQZ -> done (right lane) -->
+  <path class="w" d="M506 132 H664 V212 H468"/>
+  <path class="w" d="M470 207 L462 212 L470 217"/>
+  <text x="596" y="125" class="tiny" fill="#b4462a">不成立→退出</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 256 H692"/>
+  <text x="28" y="276" class="note">● if-else：条件不成立跳到 else；then 末尾要有 J done 跳过 else，两路在 done 汇合。</text>
+  <text x="28" y="298" class="note">● if：不成立跳到 then 之后的 not_true；while／for：入口判断不成立跳 done，循环末尾 J 回 loop。</text>
+  <text x="28" y="320" class="note">● 比较结果（如 SLTI／SEQI 的 0／1）先放进临时寄存器，再用 BEQZ／BNEZ 判断；分支极性别写反。</text>
+  <text x="28" y="342" class="note">● for 与 while 同骨架：初始化 → loop 判断 → 循环体 → 更新 → J loop → done；条件一开始不成立就不更新。</text>
+</svg>

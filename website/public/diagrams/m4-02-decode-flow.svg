@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468" role="img" aria-labelledby="title desc">
+  <title id="title">32 位指令的两级解码流程（先看 opcode，再看格式字段或 function）</title>
+  <desc id="desc">取 32 位机器指令，先读最高 6 位 [31:26] opcode。若 opcode = 000000，判为 R 型，再读 [5:0] function 确定具体运算，并切出 SR1 [25:21]、SR2 [20:16]、DR [15:11]、未用 [10:6]。若 opcode 为 I 型操作码，切出 SR1 [25:21]、DR [20:16]、Imm16 [15:0]。若为 J 型操作码，切出 Imm26 [25:0]。最后把 5 位寄存器编号翻译成 R0—R31 并按语义执行。</desc>
+  <rect width="720" height="468" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+  </style>
+
+  <!-- Root -->
+  <rect class="box" x="220" y="24" width="280" height="50"/>
+  <text x="360" y="46" text-anchor="middle" class="field">32 位机器指令</text>
+  <text x="360" y="64" text-anchor="middle" class="tiny">先取最高 6 位 [31:26] opcode</text>
+
+  <!-- Bus -->
+  <path class="w" d="M360 74 V94 M135 94 H585 M135 94 V116 M360 94 V116 M585 94 V116"/>
+  <path class="w" d="M129 110 L135 118 L141 110"/>
+  <path class="w" d="M354 110 L360 118 L366 110"/>
+  <path class="w" d="M579 110 L585 118 L591 110"/>
+
+  <!-- Header boxes -->
+  <rect class="box" x="26" y="122" width="218" height="46"/>
+  <text x="135" y="143" text-anchor="middle" class="field">R 型（opcode = 000000）</text>
+  <text x="135" y="160" text-anchor="middle" class="tiny">还要看 [5:0] function 判具体运算</text>
+  <rect class="box" x="251" y="122" width="218" height="46"/>
+  <text x="360" y="143" text-anchor="middle" class="field">I 型（立即数／访存／分支）</text>
+  <text x="360" y="160" text-anchor="middle" class="tiny">opcode 判为 I 型操作码</text>
+  <rect class="box" x="476" y="122" width="218" height="46"/>
+  <text x="585" y="143" text-anchor="middle" class="field">J 型（J、TRAP 等）</text>
+  <text x="585" y="160" text-anchor="middle" class="tiny">opcode 判为 J 型操作码</text>
+
+  <!-- Arrows to detail -->
+  <path class="w" d="M135 168 V184 M129 179 L135 187 L141 179"/>
+  <path class="w" d="M360 168 V184 M354 179 L360 187 L366 179"/>
+  <path class="w" d="M585 168 V184 M579 179 L585 187 L591 179"/>
+
+  <!-- Detail boxes -->
+  <rect class="box" x="26" y="190" width="218" height="110"/>
+  <text x="135" y="212" text-anchor="middle" class="field">按 R 型切字段</text>
+  <text x="40" y="236" class="small">① 读 [5:0] function → ADD 等</text>
+  <text x="40" y="257" class="small">② [25:21] SR1、[20:16] SR2</text>
+  <text x="40" y="278" class="small">③ [15:11] DR、[10:6] 未用</text>
+  <text x="40" y="294" class="tiny">目的寄存器不在 [20:16]</text>
+
+  <rect class="box" x="251" y="190" width="218" height="110"/>
+  <text x="360" y="212" text-anchor="middle" class="field">按 I 型切字段</text>
+  <text x="265" y="236" class="small">① [25:21] SR1（源寄存器）</text>
+  <text x="265" y="257" class="small">② [20:16] DR（目的寄存器）</text>
+  <text x="265" y="278" class="small">③ [15:0] Imm16</text>
+  <text x="265" y="294" class="tiny">立即数／偏移（16 位补码）</text>
+
+  <rect class="box" x="476" y="190" width="218" height="110"/>
+  <text x="585" y="212" text-anchor="middle" class="field">按 J 型切字段</text>
+  <text x="490" y="236" class="small">① [31:26] opcode</text>
+  <text x="490" y="257" class="small">② [25:0] Imm26</text>
+  <text x="490" y="278" class="small">J：26 位 PC 相对偏移</text>
+  <text x="490" y="294" class="small">TRAP：[25:0] 为服务向量</text>
+
+  <!-- Converge -->
+  <path class="w" d="M135 300 V324 M360 300 V324 M585 300 V324 M135 324 H585"/>
+  <path class="w" d="M360 324 V342"/>
+  <path class="w" d="M354 336 L360 344 L366 336"/>
+
+  <rect class="box" x="160" y="346" width="400" height="52"/>
+  <text x="360" y="369" text-anchor="middle" class="field">5 位寄存器编号 → R0—R31</text>
+  <text x="360" y="388" text-anchor="middle" class="tiny">再按指令语义执行（运算、访存、分支或跳转）</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 414 H692"/>
+  <text x="28" y="434" class="note">● 先判格式再取字段：R 型的 [20:16] 是 SR2 而非 DR；I 型的 [20:16] 才是 DR。</text>
+  <text x="28" y="456" class="note">● 仅凭 opcode = 000000 不能判断 ADD 还是 SUB，必须再读 [5:0] function。</text>
+</svg>

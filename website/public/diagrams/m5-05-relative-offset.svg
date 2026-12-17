@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" width="720" height="450" role="img" aria-labelledby="title desc">
+  <title id="title">PC 相对偏移的计算：BEQZ 与 J 两条例子</title>
+  <desc id="desc">偏移 = 目标地址 − 取指后 PC，取指后 PC = 本条指令地址 + 4。BEQZ R2,exit 位于 x4000000C，取指后 PC 为 x40000010，目标 exit 为 x40000024，偏移 = x40000024 − x40000010 = x14，即 20 字节（向后 5 条指令），Imm16 = 0000 0000 0001 0100（16 位补码）。J again 位于 x40000020，取指后 PC 为 x40000024，目标 again 为 x4000000C，偏移 = x4000000C − x40000024 = −x18，即 −24 字节，向低地址回跳；-x18 的 26 位补码是 0x3FFFFE8，32 位符号扩展是 xFFFFFFE8。</desc>
+  <rect width="720" height="450" fill="#ffffff"/>
+  <style>
+    .w{fill:none;stroke:#26231f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .w-thin{fill:none;stroke:#746d63;stroke-width:1.2;stroke-linecap:round}
+    .box{fill:#fff;stroke:#26231f;stroke-width:1.6}
+    .box-hl{fill:#f4e3d8;stroke:#b4462a;stroke-width:1.6}
+    .lbl{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;fill:#26231f}
+    .field{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .formula{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:14px;fill:#26231f}
+    .small{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:12px;fill:#26231f}
+    .note{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:13px;fill:#746d63}
+    .tiny{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:11px;fill:#746d63}
+    .mono{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:12px;fill:#26231f}
+    .mono-sm{font-family:"SFMono-Regular",Consolas,Menlo,"Courier New",monospace;font-size:11.5px;fill:#26231f}
+  </style>
+
+  <text x="28" y="32" class="lbl">PC 相对偏移：基准是“取指后 PC”（本条地址 + 4）</text>
+
+  <rect class="box-hl" x="28" y="46" width="664" height="56"/>
+  <text x="360" y="68" text-anchor="middle" class="formula">偏移 = 目标地址 − 取指后 PC　｜　取指后 PC = 本条地址 + 4</text>
+  <text x="360" y="88" text-anchor="middle" class="formula">目标地址 = 取指后 PC + 符号扩展后的偏移</text>
+
+  <!-- BEQZ panel -->
+  <rect class="box" x="28" y="112" width="316" height="236"/>
+  <text x="42" y="138" class="field">BEQZ R2,exit：16 位偏移</text>
+
+  <text x="42" y="166" class="mono">x4000000C  BEQZ R2,exit</text>
+  <text x="330" y="166" text-anchor="end" class="tiny">本条指令</text>
+
+  <text x="42" y="188" class="mono">x40000010  ← 取指后 PC（本条 + 4）</text>
+
+  <path class="w" d="M64 196 V236 M59 230 L64 238 L69 230"/>
+  <text x="76" y="220" class="small" fill="#b4462a">+x14（20 字节，向后 5 条指令）</text>
+
+  <text x="42" y="256" class="mono">x40000024  exit: SW sum(R0),R3</text>
+  <text x="330" y="256" text-anchor="end" class="tiny">目标</text>
+
+  <rect class="box-hl" x="40" y="272" width="292" height="56"/>
+  <text x="52" y="293" class="small">偏移 = x40000024 − x40000010 = x14</text>
+  <text x="52" y="315" class="mono-sm">Imm16 = 0000 0000 0001 0100</text>
+  <text x="252" y="315" class="tiny">16 位补码</text>
+
+  <!-- J panel -->
+  <rect class="box" x="376" y="112" width="316" height="236"/>
+  <text x="390" y="138" class="field">J again：26 位偏移</text>
+
+  <text x="390" y="166" class="mono">x40000020  J again</text>
+  <text x="678" y="166" text-anchor="end" class="tiny">本条指令</text>
+
+  <text x="390" y="188" class="mono">x40000024  ← 取指后 PC（本条 + 4）</text>
+
+  <path class="w" d="M412 196 V236 M407 230 L412 238 L417 230"/>
+  <text x="424" y="220" class="small" fill="#b4462a">−x18（= −24 字节，向低地址回跳）</text>
+
+  <text x="390" y="256" class="mono">x4000000C  again: BEQZ R2,exit</text>
+  <text x="678" y="256" text-anchor="end" class="tiny">目标</text>
+
+  <rect class="box-hl" x="388" y="272" width="292" height="64"/>
+  <text x="400" y="292" class="small">偏移 = x4000000C − x40000024 = −x18</text>
+  <text x="400" y="310" class="mono-sm">26 位补码 = 0x3FFFFE8</text>
+  <text x="400" y="327" class="tiny" fill="#b4462a">32 位符号扩展 = xFFFFFFE8（位宽别混）</text>
+
+  <!-- Notes -->
+  <path class="w-thin" d="M28 368 H692"/>
+  <text x="28" y="388" class="note">● 两条规则都相对“取指后 PC”（本条地址 + 4），不是相对本条地址；用错基准会差 4 字节。</text>
+  <text x="28" y="410" class="note">● 偏移是字节偏移：目标地址 = 取指后 PC + 符号扩展后的偏移；负偏移表示向低地址回跳。</text>
+  <text x="28" y="432" class="note">● 位宽不同：BEQZ 用 Imm16（16 位补码），J 用 Imm26（26 位补码）；J 的偏移别写成 32 位。</text>
+</svg>
