@@ -7,7 +7,6 @@
     knowledge/        知识点正文、知识地图、索引
     exercises/        57 份习题卡（题面按教材原页整理）
     analysis/         教材和 PPT 的核对报告
-    textbook/ ppt/    原始教材和课件
     website/          网站源码
     PROJECT_STATE.md  进度和验收记录
 
@@ -25,4 +24,4 @@ push 到 main 会自动跑 GitHub Actions 部署到 Pages，配置在 `.github/w
 
 ## 说明
 
-内容以教材和课件为准，网站只是复习入口。`website/public/diagrams/` 里的 SVG 是网页自绘的示意图，页面都标了「网页自绘示意 · 非教材原图」；习题卡里的讲解是 AI 助教写的，不是教材答案。
+内容以教材和课件为准，网站只是复习入口。原始教材、课件和考试资料不入库，仓库里只保留章节、页码等文字引用。`website/public/diagrams/` 里的 SVG 是网页自绘的示意图，页面都标了「网页自绘示意 · 非教材原图」；习题卡里的讲解是 AI 助教写的，不是教材答案。

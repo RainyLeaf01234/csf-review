@@ -1,3 +1,8 @@
 .DS_Store
 node_modules/
 *.log
+
+# 原始教材、课件和考试资料只留本地
+/ppt/
+/textbook/
+/计算系统基础部分内容考试占比（不完整）/
