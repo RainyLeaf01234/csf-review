@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
@@ -29,11 +30,26 @@ function stripLookbehind(): Plugin {
 export default defineConfig({
   base: normalizeBase(process.env.BASE_PATH),
   plugins: [react(), stripLookbehind()],
+  // rehype-katex 7 自带 katex 0.16，生成的 HTML 类名（base/sizing/strut）与根依赖 katex 0.19 的 CSS 不匹配，统一到 0.19
+  resolve: {
+    alias: [
+      {
+        find: /^katex$/,
+        replacement: fileURLToPath(new URL('./node_modules/katex/dist/katex.mjs', import.meta.url)),
+      },
+    ],
+  },
   build: {
     target: 'es2015',
   },
   test: {
     environment: 'jsdom',
     setupFiles: './src/test/setup.ts',
+    server: {
+      // 让 rehype-katex 走 Vite 解析，测试里也套用上面的 katex 别名
+      deps: {
+        inline: ['rehype-katex'],
+      },
+    },
   },
 });

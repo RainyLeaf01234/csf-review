@@ -16,6 +16,13 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('pre code.language-text')).toHaveTextContent('1010');
   });
 
+  it('公式 HTML 使用与根依赖 KaTeX 样式一致的类名', () => {
+    const { container } = render(<MarkdownRenderer content={'$-2^{k-1}$'} />);
+
+    expect(container.querySelector('.katex .katex-base')).toBeInTheDocument();
+    expect(container.querySelector('.katex .base')).toBeNull();
+  });
+
   it('为二、三级标题生成唯一锚点，并标注代码块语言、包裹表格', () => {
     const { container } = render(
       <MarkdownRenderer

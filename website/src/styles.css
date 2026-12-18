@@ -650,6 +650,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .markdown-body th, .markdown-body td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .markdown-body td { overflow-wrap: anywhere; }
 .markdown-body th { word-break: keep-all; }
+.markdown-body td .katex, .markdown-body th .katex { white-space: nowrap; }
 .markdown-body td code, .markdown-body th code { white-space: nowrap; }
 .markdown-body thead th { border-bottom: 1px solid var(--line-strong); background: var(--paper-sunken); font-weight: 600; }
 .markdown-body tbody tr:nth-child(even) { background: rgba(120, 100, 70, .04); }
